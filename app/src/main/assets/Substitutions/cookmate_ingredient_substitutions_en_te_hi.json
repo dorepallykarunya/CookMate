@@ -1,0 +1,2903 @@
+{
+  "dataset_name": "CookMate Ingredient Substitutions",
+  "version": "1.0",
+  "language_codes": {
+    "en": "English",
+    "te": "Telugu",
+    "hi": "Hindi"
+  },
+  "description": "Cooking ingredient substitutions with approximate ratios and practical notes. Ratios are starting points and may need adjustment by recipe.",
+  "count": 100,
+  "ingredients": [
+    {
+      "id": "all_purpose_flour",
+      "name": {
+        "en": "All-purpose flour",
+        "te": "మైదా పిండి",
+        "hi": "मैदा"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "whole_wheat_flour",
+          "name": {
+            "en": "Whole-wheat flour",
+            "te": "గోధుమ పిండి",
+            "hi": "गेहूँ का आटा"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "denser result"
+        }
+      ]
+    },
+    {
+      "id": "whole_wheat_flour",
+      "name": {
+        "en": "Whole-wheat flour",
+        "te": "గోధుమ పిండి",
+        "hi": "गेहूँ का आटा"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "all_purpose_flour",
+          "name": {
+            "en": "All-purpose flour",
+            "te": "మైదా పిండి",
+            "hi": "मैदा"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "softer texture"
+        }
+      ]
+    },
+    {
+      "id": "rice_flour",
+      "name": {
+        "en": "Rice flour",
+        "te": "బియ్యపు పిండి",
+        "hi": "चावल का आटा"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "cornstarch",
+          "name": {
+            "en": "Cornstarch",
+            "te": "మొక్కజొన్న పిండి",
+            "hi": "कॉर्नफ्लोर"
+          },
+          "ratio_or_amount": "1:1 for light coating",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "all_purpose_flour",
+          "name": {
+            "en": "All-purpose flour",
+            "te": "మైదా పిండి",
+            "hi": "मैदा"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "less crisp"
+        }
+      ]
+    },
+    {
+      "id": "cornstarch",
+      "name": {
+        "en": "Cornstarch",
+        "te": "మొక్కజొన్న పిండి",
+        "hi": "कॉर्नफ्लोर"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "arrowroot_powder",
+          "name": {
+            "en": "Arrowroot powder",
+            "te": "అరిసెల పిండి (ఆరోరూట్)",
+            "hi": "अरारोट पाउडर"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "rice_flour",
+          "name": {
+            "en": "Rice flour",
+            "te": "బియ్యపు పిండి",
+            "hi": "चावल का आटा"
+          },
+          "ratio_or_amount": "2:1",
+          "notes": "simmer gently"
+        }
+      ]
+    },
+    {
+      "id": "gram_flour",
+      "name": {
+        "en": "Gram flour",
+        "te": "శెనగపిండి",
+        "hi": "बेसन"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "all_purpose_flour",
+          "name": {
+            "en": "All-purpose flour",
+            "te": "మైదా పిండి",
+            "hi": "मैदा"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "flavor changes"
+        }
+      ]
+    },
+    {
+      "id": "oats_flour",
+      "name": {
+        "en": "Oat flour",
+        "te": "ఓట్స్ పిండి",
+        "hi": "ओट्स का आटा"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "whole_wheat_flour",
+          "name": {
+            "en": "Whole-wheat flour",
+            "te": "గోధుమ పిండి",
+            "hi": "गेहूँ का आटा"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "all_purpose_flour",
+          "name": {
+            "en": "All-purpose flour",
+            "te": "మైదా పిండి",
+            "hi": "मैदा"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "breadcrumbs",
+      "name": {
+        "en": "Breadcrumbs",
+        "te": "బ్రెడ్ పొడి",
+        "hi": "ब्रेड क्रम्ब्स"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "oats_flour",
+          "name": {
+            "en": "Oat flour",
+            "te": "ఓట్స్ పిండి",
+            "hi": "ओट्स का आटा"
+          },
+          "ratio_or_amount": "1:1 for coating",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "cornmeal",
+          "name": {
+            "en": "Cornmeal",
+            "te": "మొక్కజొన్న రవ్వ",
+            "hi": "मक्के का आटा"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "crunchier"
+        }
+      ]
+    },
+    {
+      "id": "semolina",
+      "name": {
+        "en": "Semolina",
+        "te": "రవ్వ",
+        "hi": "सूजी"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "cornmeal",
+          "name": {
+            "en": "Cornmeal",
+            "te": "మొక్కజొన్న రవ్వ",
+            "hi": "मक्के का आटा"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "coarser texture"
+        },
+        {
+          "ingredient_id": "rice_flour",
+          "name": {
+            "en": "Rice flour",
+            "te": "బియ్యపు పిండి",
+            "hi": "चावल का आटा"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "texture changes"
+        }
+      ]
+    },
+    {
+      "id": "cornmeal",
+      "name": {
+        "en": "Cornmeal",
+        "te": "మొక్కజొన్న రవ్వ",
+        "hi": "मक्के का आटा"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "semolina",
+          "name": {
+            "en": "Semolina",
+            "te": "రవ్వ",
+            "hi": "सूजी"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "rice_flour",
+          "name": {
+            "en": "Rice flour",
+            "te": "బియ్యపు పిండి",
+            "hi": "चावल का आटा"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "finer texture"
+        }
+      ]
+    },
+    {
+      "id": "arrowroot_powder",
+      "name": {
+        "en": "Arrowroot powder",
+        "te": "అరిసెల పిండి (ఆరోరూట్)",
+        "hi": "अरारोट पाउडर"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "cornstarch",
+          "name": {
+            "en": "Cornstarch",
+            "te": "మొక్కజొన్న పిండి",
+            "hi": "कॉर्नफ्लोर"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "rice_flour",
+          "name": {
+            "en": "Rice flour",
+            "te": "బియ్యపు పిండి",
+            "hi": "चावल का आटा"
+          },
+          "ratio_or_amount": "1:1 for light thickening",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "butter",
+      "name": {
+        "en": "Butter",
+        "te": "వెన్న",
+        "hi": "मक्खन"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "ghee",
+          "name": {
+            "en": "Ghee",
+            "te": "నెయ్యి",
+            "hi": "घी"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "richer flavor"
+        },
+        {
+          "ingredient_id": "oil",
+          "name": {
+            "en": "Neutral cooking oil",
+            "te": "వంట నూనె",
+            "hi": "खाने का तेल"
+          },
+          "ratio_or_amount": "3/4 cup oil per 1 cup butter",
+          "notes": "texture changes"
+        }
+      ]
+    },
+    {
+      "id": "ghee",
+      "name": {
+        "en": "Ghee",
+        "te": "నెయ్యి",
+        "hi": "घी"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "butter",
+          "name": {
+            "en": "Butter",
+            "te": "వెన్న",
+            "hi": "मक्खन"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "contains milk solids"
+        },
+        {
+          "ingredient_id": "coconut_oil",
+          "name": {
+            "en": "Coconut oil",
+            "te": "కొబ్బరి నూనె",
+            "hi": "नारियल तेल"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "coconut flavor"
+        }
+      ]
+    },
+    {
+      "id": "oil",
+      "name": {
+        "en": "Neutral cooking oil",
+        "te": "వంట నూనె",
+        "hi": "खाने का तेल"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "melted_butter",
+          "name": {
+            "en": "Melted butter",
+            "te": "కరిగించిన వెన్న",
+            "hi": "पिघला हुआ मक्खन"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "coconut_oil",
+          "name": {
+            "en": "Coconut oil",
+            "te": "కొబ్బరి నూనె",
+            "hi": "नारियल तेल"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "coconut_oil",
+      "name": {
+        "en": "Coconut oil",
+        "te": "కొబ్బరి నూనె",
+        "hi": "नारियल तेल"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "oil",
+          "name": {
+            "en": "Neutral cooking oil",
+            "te": "వంట నూనె",
+            "hi": "खाने का तेल"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "butter",
+          "name": {
+            "en": "Butter",
+            "te": "వెన్న",
+            "hi": "मक्खन"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "dairy"
+        }
+      ]
+    },
+    {
+      "id": "olive_oil",
+      "name": {
+        "en": "Olive oil",
+        "te": "ఆలివ్ నూనె",
+        "hi": "जैतून का तेल"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "oil",
+          "name": {
+            "en": "Neutral cooking oil",
+            "te": "వంట నూనె",
+            "hi": "खाने का तेल"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "coconut_oil",
+          "name": {
+            "en": "Coconut oil",
+            "te": "కొబ్బరి నూనె",
+            "hi": "नारियल तेल"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "flavor changes"
+        }
+      ]
+    },
+    {
+      "id": "margarine",
+      "name": {
+        "en": "Margarine",
+        "te": "మార్జరిన్",
+        "hi": "मार्जरीन"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "butter",
+          "name": {
+            "en": "Butter",
+            "te": "వెన్న",
+            "hi": "मक्खन"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "dairy"
+        },
+        {
+          "ingredient_id": "coconut_oil",
+          "name": {
+            "en": "Coconut oil",
+            "te": "కొబ్బరి నూనె",
+            "hi": "नारियल तेल"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "texture may change"
+        }
+      ]
+    },
+    {
+      "id": "curd",
+      "name": {
+        "en": "Plain curd",
+        "te": "పెరుగు",
+        "hi": "दही"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "yogurt",
+          "name": {
+            "en": "Plain yogurt",
+            "te": "యోగర్ట్",
+            "hi": "योगर्ट"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "buttermilk",
+          "name": {
+            "en": "Buttermilk",
+            "te": "మజ్జిగ",
+            "hi": "छाछ"
+          },
+          "ratio_or_amount": "use slightly less",
+          "notes": "thin consistency"
+        }
+      ]
+    },
+    {
+      "id": "yogurt",
+      "name": {
+        "en": "Plain yogurt",
+        "te": "యోగర్ట్",
+        "hi": "योगर्ट"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "curd",
+          "name": {
+            "en": "Plain curd",
+            "te": "పెరుగు",
+            "hi": "दही"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "sour_cream",
+          "name": {
+            "en": "Sour cream",
+            "te": "సోర్ క్రీమ్",
+            "hi": "सॉर क्रीम"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "richer"
+        }
+      ]
+    },
+    {
+      "id": "buttermilk",
+      "name": {
+        "en": "Buttermilk",
+        "te": "మజ్జిగ",
+        "hi": "छाछ"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "milk",
+          "name": {
+            "en": "Milk",
+            "te": "పాలు",
+            "hi": "दूध"
+          },
+          "ratio_or_amount": "1 cup milk + 1 tbsp lemon juice",
+          "notes": "rest 5–10 min"
+        },
+        {
+          "ingredient_id": "curd",
+          "name": {
+            "en": "Plain curd",
+            "te": "పెరుగు",
+            "hi": "दही"
+          },
+          "ratio_or_amount": "3/4 cup curd + 1/4 cup water",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "milk",
+      "name": {
+        "en": "Milk",
+        "te": "పాలు",
+        "hi": "दूध"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "coconut_milk",
+          "name": {
+            "en": "Coconut milk",
+            "te": "కొబ్బరి పాలు",
+            "hi": "नारियल का दूध"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "coconut flavor"
+        },
+        {
+          "ingredient_id": "soy_milk",
+          "name": {
+            "en": "Unsweetened soy milk",
+            "te": "చక్కెరలేని సోయా పాలు",
+            "hi": "बिना चीनी का सोया दूध"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "unsweetened"
+        }
+      ]
+    },
+    {
+      "id": "cream",
+      "name": {
+        "en": "Fresh cream",
+        "te": "ఫ్రెష్ క్రీమ్",
+        "hi": "फ्रेश क्रीम"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "coconut_milk",
+          "name": {
+            "en": "Coconut milk",
+            "te": "కొబ్బరి పాలు",
+            "hi": "नारियल का दूध"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "coconut flavor"
+        },
+        {
+          "ingredient_id": "milk",
+          "name": {
+            "en": "Milk",
+            "te": "పాలు",
+            "hi": "दूध"
+          },
+          "ratio_or_amount": "3/4 cup milk + 1/4 cup melted butter for cooking",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "condensed_milk",
+      "name": {
+        "en": "Condensed milk",
+        "te": "కండెన్స్‌డ్ మిల్క్",
+        "hi": "कंडेंस्ड मिल्क"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "milk",
+          "name": {
+            "en": "Milk",
+            "te": "పాలు",
+            "hi": "दूध"
+          },
+          "ratio_or_amount": "not a direct swap",
+          "notes": "reduce milk with sugar"
+        },
+        {
+          "ingredient_id": "coconut_milk",
+          "name": {
+            "en": "Coconut milk",
+            "te": "కొబ్బరి పాలు",
+            "hi": "नारियल का दूध"
+          },
+          "ratio_or_amount": "reduce with sugar",
+          "notes": "flavor changes"
+        }
+      ]
+    },
+    {
+      "id": "paneer",
+      "name": {
+        "en": "Paneer",
+        "te": "పనీర్",
+        "hi": "पनीर"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "tofu",
+          "name": {
+            "en": "Tofu",
+            "te": "టోఫు",
+            "hi": "टोफू"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "press first"
+        }
+      ]
+    },
+    {
+      "id": "tofu",
+      "name": {
+        "en": "Tofu",
+        "te": "టోఫు",
+        "hi": "टोफू"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "paneer",
+          "name": {
+            "en": "Paneer",
+            "te": "పనీర్",
+            "hi": "पनीर"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "dairy"
+        },
+        {
+          "ingredient_id": "chickpeas",
+          "name": {
+            "en": "Chickpeas",
+            "te": "శెనగలు",
+            "hi": "काबुली चना"
+          },
+          "ratio_or_amount": "mashed, use by texture",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "cheese",
+      "name": {
+        "en": "Cheese",
+        "te": "చీజ్",
+        "hi": "चीज़"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "paneer",
+          "name": {
+            "en": "Paneer",
+            "te": "పనీర్",
+            "hi": "पनीर"
+          },
+          "ratio_or_amount": "1:1 in cooked dishes",
+          "notes": "less melt"
+        },
+        {
+          "ingredient_id": "tofu",
+          "name": {
+            "en": "Tofu",
+            "te": "టోఫు",
+            "hi": "टोफू"
+          },
+          "ratio_or_amount": "crumbled",
+          "notes": "add salt"
+        }
+      ]
+    },
+    {
+      "id": "cream_cheese",
+      "name": {
+        "en": "Cream cheese",
+        "te": "క్రీమ్ చీజ్",
+        "hi": "क्रीम चीज़"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "paneer",
+          "name": {
+            "en": "Paneer",
+            "te": "పనీర్",
+            "hi": "पनीर"
+          },
+          "ratio_or_amount": "blend smooth with a little curd",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "curd",
+          "name": {
+            "en": "Plain curd",
+            "te": "పెరుగు",
+            "hi": "दही"
+          },
+          "ratio_or_amount": "strained until thick",
+          "notes": "tangier"
+        }
+      ]
+    },
+    {
+      "id": "sour_cream",
+      "name": {
+        "en": "Sour cream",
+        "te": "సోర్ క్రీమ్",
+        "hi": "सॉर क्रीम"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "curd",
+          "name": {
+            "en": "Plain curd",
+            "te": "పెరుగు",
+            "hi": "दही"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "tangier"
+        },
+        {
+          "ingredient_id": "yogurt",
+          "name": {
+            "en": "Plain yogurt",
+            "te": "యోగర్ట్",
+            "hi": "योगर्ट"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "Greek-style preferred"
+        }
+      ]
+    },
+    {
+      "id": "mayonnaise",
+      "name": {
+        "en": "Mayonnaise",
+        "te": "మయోన్నైస్",
+        "hi": "मेयोनेज़"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "curd",
+          "name": {
+            "en": "Plain curd",
+            "te": "పెరుగు",
+            "hi": "दही"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "tangier and thinner"
+        }
+      ]
+    },
+    {
+      "id": "egg",
+      "name": {
+        "en": "Egg",
+        "te": "గుడ్డు",
+        "hi": "अंडा"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "flaxseed",
+          "name": {
+            "en": "Ground flaxseed",
+            "te": "అవిసె గింజల పొడి",
+            "hi": "अलसी का पाउडर"
+          },
+          "ratio_or_amount": "1 tbsp ground flax + 3 tbsp water per egg",
+          "notes": "rest 5 min"
+        }
+      ]
+    },
+    {
+      "id": "flaxseed",
+      "name": {
+        "en": "Ground flaxseed",
+        "te": "అవిసె గింజల పొడి",
+        "hi": "अलसी का पाउडर"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "chia_seeds",
+          "name": {
+            "en": "Chia seeds",
+            "te": "చియా గింజలు",
+            "hi": "चिया बीज"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "egg",
+          "name": {
+            "en": "Egg",
+            "te": "గుడ్డు",
+            "hi": "अंडा"
+          },
+          "ratio_or_amount": "not vegan",
+          "notes": "use only where suitable"
+        }
+      ]
+    },
+    {
+      "id": "chia_seeds",
+      "name": {
+        "en": "Chia seeds",
+        "te": "చియా గింజలు",
+        "hi": "चिया बीज"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "flaxseed",
+          "name": {
+            "en": "Ground flaxseed",
+            "te": "అవిసె గింజల పొడి",
+            "hi": "अलसी का पाउडर"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "gelatin",
+          "name": {
+            "en": "Gelatin",
+            "te": "జెలటిన్",
+            "hi": "जिलेटिन"
+          },
+          "ratio_or_amount": "not equivalent for vegan recipes",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "gelatin",
+      "name": {
+        "en": "Gelatin",
+        "te": "జెలటిన్",
+        "hi": "जिलेटिन"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "agar_agar",
+          "name": {
+            "en": "Agar-agar",
+            "te": "అగర్ అగర్",
+            "hi": "अगर-अगर"
+          },
+          "ratio_or_amount": "about 1 tsp agar powder per 1 tsp gelatin",
+          "notes": "follow pack directions"
+        },
+        {
+          "ingredient_id": "chia_seeds",
+          "name": {
+            "en": "Chia seeds",
+            "te": "చియా గింజలు",
+            "hi": "चिया बीज"
+          },
+          "ratio_or_amount": "for puddings only",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "agar_agar",
+      "name": {
+        "en": "Agar-agar",
+        "te": "అగర్ అగర్",
+        "hi": "अगर-अगर"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "gelatin",
+          "name": {
+            "en": "Gelatin",
+            "te": "జెలటిన్",
+            "hi": "जिलेटिन"
+          },
+          "ratio_or_amount": "use package conversion",
+          "notes": "not vegetarian"
+        },
+        {
+          "ingredient_id": "chia_seeds",
+          "name": {
+            "en": "Chia seeds",
+            "te": "చియా గింజలు",
+            "hi": "चिया बीज"
+          },
+          "ratio_or_amount": "for puddings only",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "honey",
+      "name": {
+        "en": "Honey",
+        "te": "తేనె",
+        "hi": "शहद"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "maple_syrup",
+          "name": {
+            "en": "Maple syrup",
+            "te": "మేపుల్ సిరప్",
+            "hi": "मेपल सिरप"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "sugar",
+          "name": {
+            "en": "White sugar",
+            "te": "చక్కెర",
+            "hi": "चीनी"
+          },
+          "ratio_or_amount": "use 3/4 cup sugar per 1 cup honey",
+          "notes": "add liquid"
+        }
+      ]
+    },
+    {
+      "id": "sugar",
+      "name": {
+        "en": "White sugar",
+        "te": "చక్కెర",
+        "hi": "चीनी"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "jaggery",
+          "name": {
+            "en": "Jaggery",
+            "te": "బెల్లం",
+            "hi": "गुड़"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "deeper flavor"
+        },
+        {
+          "ingredient_id": "honey",
+          "name": {
+            "en": "Honey",
+            "te": "తేనె",
+            "hi": "शहद"
+          },
+          "ratio_or_amount": "use 3/4 cup honey per 1 cup sugar",
+          "notes": "reduce liquid"
+        }
+      ]
+    },
+    {
+      "id": "brown_sugar",
+      "name": {
+        "en": "Brown sugar",
+        "te": "బ్రౌన్ షుగర్",
+        "hi": "ब्राउन शुगर"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "sugar",
+          "name": {
+            "en": "White sugar",
+            "te": "చక్కెర",
+            "hi": "चीनी"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "less moisture"
+        },
+        {
+          "ingredient_id": "jaggery",
+          "name": {
+            "en": "Jaggery",
+            "te": "బెల్లం",
+            "hi": "गुड़"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "strong flavor"
+        }
+      ]
+    },
+    {
+      "id": "jaggery",
+      "name": {
+        "en": "Jaggery",
+        "te": "బెల్లం",
+        "hi": "गुड़"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "brown_sugar",
+          "name": {
+            "en": "Brown sugar",
+            "te": "బ్రౌన్ షుగర్",
+            "hi": "ब्राउन शुगर"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "flavor differs"
+        },
+        {
+          "ingredient_id": "sugar",
+          "name": {
+            "en": "White sugar",
+            "te": "చక్కెర",
+            "hi": "चीनी"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "less caramel flavor"
+        }
+      ]
+    },
+    {
+      "id": "maple_syrup",
+      "name": {
+        "en": "Maple syrup",
+        "te": "మేపుల్ సిరప్",
+        "hi": "मेपल सिरप"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "honey",
+          "name": {
+            "en": "Honey",
+            "te": "తేనె",
+            "hi": "शहद"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "not vegan"
+        },
+        {
+          "ingredient_id": "sugar",
+          "name": {
+            "en": "White sugar",
+            "te": "చక్కెర",
+            "hi": "चीनी"
+          },
+          "ratio_or_amount": "use 1 cup sugar + 1/4 cup water per 1 cup syrup",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "vanilla_extract",
+      "name": {
+        "en": "Vanilla extract",
+        "te": "వెనిల్లా ఎక్స్‌ట్రాక్ట్",
+        "hi": "वनीला एक्सट्रैक्ट"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "vanilla_extract",
+          "name": {
+            "en": "Vanilla extract",
+            "te": "వెనిల్లా ఎక్స్‌ట్రాక్ట్",
+            "hi": "वनीला एक्सट्रैक्ट"
+          },
+          "ratio_or_amount": "use vanilla powder according to label",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "cinnamon",
+          "name": {
+            "en": "Cinnamon",
+            "te": "దాల్చిన చెక్క",
+            "hi": "दालचीनी"
+          },
+          "ratio_or_amount": "small amount",
+          "notes": "different flavor"
+        }
+      ]
+    },
+    {
+      "id": "cocoa_powder",
+      "name": {
+        "en": "Cocoa powder",
+        "te": "కోకో పొడి",
+        "hi": "कोको पाउडर"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "dark_chocolate",
+          "name": {
+            "en": "Dark chocolate",
+            "te": "డార్క్ చాక్లెట్",
+            "hi": "डार्क चॉकलेट"
+          },
+          "ratio_or_amount": "use 30 g melted chocolate per 3 tbsp cocoa",
+          "notes": "reduce fat"
+        },
+        {
+          "ingredient_id": "carob_powder",
+          "name": {
+            "en": "Carob powder",
+            "te": "కారోబ్ పొడి",
+            "hi": "कैरॉब पाउडर"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "sweeter"
+        }
+      ]
+    },
+    {
+      "id": "dark_chocolate",
+      "name": {
+        "en": "Dark chocolate",
+        "te": "డార్క్ చాక్లెట్",
+        "hi": "डार्क चॉकलेट"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "cocoa_powder",
+          "name": {
+            "en": "Cocoa powder",
+            "te": "కోకో పొడి",
+            "hi": "कोको पाउडर"
+          },
+          "ratio_or_amount": "not direct",
+          "notes": "combine cocoa with fat and sugar"
+        },
+        {
+          "ingredient_id": "carob_powder",
+          "name": {
+            "en": "Carob powder",
+            "te": "కారోబ్ పొడి",
+            "hi": "कैरॉब पाउडर"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "sweeter"
+        }
+      ]
+    },
+    {
+      "id": "baking_powder",
+      "name": {
+        "en": "Baking powder",
+        "te": "బేకింగ్ పౌడర్",
+        "hi": "बेकिंग पाउडर"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "baking_soda",
+          "name": {
+            "en": "Baking soda",
+            "te": "వంట సోడా",
+            "hi": "बेकिंग सोडा"
+          },
+          "ratio_or_amount": "1/4 tsp soda + 1/2 tsp cream of tartar per 1 tsp powder",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "yeast",
+          "name": {
+            "en": "Active dry yeast",
+            "te": "డ్రై ఈస్ట్",
+            "hi": "ड्राई यीस्ट"
+          },
+          "ratio_or_amount": "not a direct swap",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "baking_soda",
+      "name": {
+        "en": "Baking soda",
+        "te": "వంట సోడా",
+        "hi": "बेकिंग सोडा"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "baking_powder",
+          "name": {
+            "en": "Baking powder",
+            "te": "బేకింగ్ పౌడర్",
+            "hi": "बेकिंग पाउडर"
+          },
+          "ratio_or_amount": "use 3 tsp powder per 1 tsp soda",
+          "notes": "taste may change"
+        },
+        {
+          "ingredient_id": "yeast",
+          "name": {
+            "en": "Active dry yeast",
+            "te": "డ్రై ఈస్ట్",
+            "hi": "ड्राई यीस्ट"
+          },
+          "ratio_or_amount": "not a direct swap",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "yeast",
+      "name": {
+        "en": "Active dry yeast",
+        "te": "డ్రై ఈస్ట్",
+        "hi": "ड्राई यीस्ट"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "baking_powder",
+          "name": {
+            "en": "Baking powder",
+            "te": "బేకింగ్ పౌడర్",
+            "hi": "बेकिंग पाउडर"
+          },
+          "ratio_or_amount": "only for quick breads",
+          "notes": "not yeasted dough"
+        },
+        {
+          "ingredient_id": "baking_soda",
+          "name": {
+            "en": "Baking soda",
+            "te": "వంట సోడా",
+            "hi": "बेकिंग सोडा"
+          },
+          "ratio_or_amount": "not a direct swap",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "lemon_juice",
+      "name": {
+        "en": "Lemon juice",
+        "te": "నిమ్మరసం",
+        "hi": "नींबू का रस"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "vinegar",
+          "name": {
+            "en": "Vinegar",
+            "te": "వెనిగర్",
+            "hi": "सिरका"
+          },
+          "ratio_or_amount": "1:1 in savory dishes",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "tamarind",
+          "name": {
+            "en": "Tamarind",
+            "te": "చింతపండు",
+            "hi": "इमली"
+          },
+          "ratio_or_amount": "use diluted tamarind water to taste",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "vinegar",
+      "name": {
+        "en": "Vinegar",
+        "te": "వెనిగర్",
+        "hi": "सिरका"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "lemon_juice",
+          "name": {
+            "en": "Lemon juice",
+            "te": "నిమ్మరసం",
+            "hi": "नींबू का रस"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "tamarind",
+      "name": {
+        "en": "Tamarind",
+        "te": "చింతపండు",
+        "hi": "इमली"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "lemon_juice",
+          "name": {
+            "en": "Lemon juice",
+            "te": "నిమ్మరసం",
+            "hi": "नींबू का रस"
+          },
+          "ratio_or_amount": "add to taste",
+          "notes": "sharper and less fruity"
+        },
+        {
+          "ingredient_id": "vinegar",
+          "name": {
+            "en": "Vinegar",
+            "te": "వెనిగర్",
+            "hi": "सिरका"
+          },
+          "ratio_or_amount": "use less and balance sweetness",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "tomato",
+      "name": {
+        "en": "Tomato",
+        "te": "టమాటా",
+        "hi": "टमाटर"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "tomato_paste",
+          "name": {
+            "en": "Tomato paste",
+            "te": "టమాటా పేస్ట్",
+            "hi": "टमाटर पेस्ट"
+          },
+          "ratio_or_amount": "2 tbsp paste + 2 tbsp water per medium tomato for sauces",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "bell_pepper",
+          "name": {
+            "en": "Bell pepper",
+            "te": "క్యాప్సికమ్",
+            "hi": "शिमला मिर्च"
+          },
+          "ratio_or_amount": "only for some cooked dishes",
+          "notes": "flavor differs"
+        }
+      ]
+    },
+    {
+      "id": "tomato_paste",
+      "name": {
+        "en": "Tomato paste",
+        "te": "టమాటా పేస్ట్",
+        "hi": "टमाटर पेस्ट"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "tomato",
+          "name": {
+            "en": "Tomato",
+            "te": "టమాటా",
+            "hi": "टमाटर"
+          },
+          "ratio_or_amount": "cook down 3–4 times the volume",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "tomato",
+          "name": {
+            "en": "Tomato",
+            "te": "టమాటా",
+            "hi": "टमाटर"
+          },
+          "ratio_or_amount": "fresh tomato, simmer until thick",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "coconut_milk",
+      "name": {
+        "en": "Coconut milk",
+        "te": "కొబ్బరి పాలు",
+        "hi": "नारियल का दूध"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "milk",
+          "name": {
+            "en": "Milk",
+            "te": "పాలు",
+            "hi": "दूध"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "not dairy-free if using dairy milk"
+        },
+        {
+          "ingredient_id": "cream",
+          "name": {
+            "en": "Fresh cream",
+            "te": "ఫ్రెష్ క్రీమ్",
+            "hi": "फ्रेश क्रीम"
+          },
+          "ratio_or_amount": "dilute with water to desired thickness",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "peanut_butter",
+      "name": {
+        "en": "Peanut butter",
+        "te": "వేరుశెనగ వెన్న",
+        "hi": "मूंगफली का मक्खन"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "tahini",
+          "name": {
+            "en": "Tahini",
+            "te": "తహిని",
+            "hi": "ताहिनी"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "savory, sesame flavor"
+        }
+      ]
+    },
+    {
+      "id": "almond_flour",
+      "name": {
+        "en": "Almond flour",
+        "te": "బాదం పిండి",
+        "hi": "बादाम का आटा"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "all_purpose_flour",
+          "name": {
+            "en": "All-purpose flour",
+            "te": "మైదా పిండి",
+            "hi": "मैदा"
+          },
+          "ratio_or_amount": "not a 1:1 baking swap",
+          "notes": "use tested recipe"
+        }
+      ]
+    },
+    {
+      "id": "cashews",
+      "name": {
+        "en": "Cashews",
+        "te": "జీడిపప్పు",
+        "hi": "काजू"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "almonds",
+          "name": {
+            "en": "Almonds",
+            "te": "బాదం",
+            "hi": "बादाम"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "stronger flavor"
+        },
+        {
+          "ingredient_id": "peanuts",
+          "name": {
+            "en": "Peanuts",
+            "te": "వేరుశెనగలు",
+            "hi": "मूंगफली"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "different flavor"
+        }
+      ]
+    },
+    {
+      "id": "almonds",
+      "name": {
+        "en": "Almonds",
+        "te": "బాదం",
+        "hi": "बादाम"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "cashews",
+          "name": {
+            "en": "Cashews",
+            "te": "జీడిపప్పు",
+            "hi": "काजू"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "softer flavor"
+        },
+        {
+          "ingredient_id": "peanuts",
+          "name": {
+            "en": "Peanuts",
+            "te": "వేరుశెనగలు",
+            "hi": "मूंगफली"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "stronger flavor"
+        }
+      ]
+    },
+    {
+      "id": "walnuts",
+      "name": {
+        "en": "Walnuts",
+        "te": "అక్రోటు",
+        "hi": "अखरोट"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "almonds",
+          "name": {
+            "en": "Almonds",
+            "te": "బాదం",
+            "hi": "बादाम"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "cashews",
+          "name": {
+            "en": "Cashews",
+            "te": "జీడిపప్పు",
+            "hi": "काजू"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "sesame_seeds",
+      "name": {
+        "en": "Sesame seeds",
+        "te": "నువ్వులు",
+        "hi": "तिल"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "peanuts",
+          "name": {
+            "en": "Peanuts",
+            "te": "వేరుశెనగలు",
+            "hi": "मूंगफली"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "flavor differs"
+        },
+        {
+          "ingredient_id": "sunflower_seeds",
+          "name": {
+            "en": "Sunflower seeds",
+            "te": "పొద్దుతిరుగుడు గింజలు",
+            "hi": "सूरजमुखी के बीज"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "peanuts",
+      "name": {
+        "en": "Peanuts",
+        "te": "వేరుశెనగలు",
+        "hi": "मूंगफली"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "cashews",
+          "name": {
+            "en": "Cashews",
+            "te": "జీడిపప్పు",
+            "hi": "काजू"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "tree-nut allergen"
+        },
+        {
+          "ingredient_id": "sunflower_seeds",
+          "name": {
+            "en": "Sunflower seeds",
+            "te": "పొద్దుతిరుగుడు గింజలు",
+            "hi": "सूरजमुखी के बीज"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "mustard_seeds",
+      "name": {
+        "en": "Mustard seeds",
+        "te": "ఆవాలు",
+        "hi": "सरसों"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "black_pepper",
+          "name": {
+            "en": "Black pepper",
+            "te": "మిరియాల పొడి",
+            "hi": "काली मिर्च"
+          },
+          "ratio_or_amount": "not equivalent",
+          "notes": "adds heat only"
+        }
+      ]
+    },
+    {
+      "id": "cumin_seeds",
+      "name": {
+        "en": "Cumin seeds",
+        "te": "జీలకర్ర",
+        "hi": "जीरा"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "cumin_powder",
+          "name": {
+            "en": "Cumin powder",
+            "te": "జీలకర్ర పొడి",
+            "hi": "जीरा पाउडर"
+          },
+          "ratio_or_amount": "1 tsp powder per 1 tsp seeds",
+          "notes": "add later"
+        },
+        {
+          "ingredient_id": "coriander_seeds",
+          "name": {
+            "en": "Coriander seeds",
+            "te": "ధనియాలు",
+            "hi": "धनिया"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "different flavor"
+        }
+      ]
+    },
+    {
+      "id": "coriander_seeds",
+      "name": {
+        "en": "Coriander seeds",
+        "te": "ధనియాలు",
+        "hi": "धनिया"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "coriander_powder",
+          "name": {
+            "en": "Coriander powder",
+            "te": "ధనియాల పొడి",
+            "hi": "धनिया पाउडर"
+          },
+          "ratio_or_amount": "1 tsp powder per 1 tsp seeds",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "cumin_seeds",
+          "name": {
+            "en": "Cumin seeds",
+            "te": "జీలకర్ర",
+            "hi": "जीरा"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "stronger earthy flavor"
+        }
+      ]
+    },
+    {
+      "id": "curry_leaves",
+      "name": {
+        "en": "Curry leaves",
+        "te": "కరివేపాకు",
+        "hi": "करी पत्ता"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "bay_leaf",
+          "name": {
+            "en": "Bay leaf",
+            "te": "బిర్యానీ ఆకు",
+            "hi": "तेज पत्ता"
+          },
+          "ratio_or_amount": "not equivalent",
+          "notes": "use for aroma only"
+        },
+        {
+          "ingredient_id": "cilantro",
+          "name": {
+            "en": "Cilantro / coriander leaves",
+            "te": "కొత్తిమీర",
+            "hi": "हरा धनिया"
+          },
+          "ratio_or_amount": "garnish only",
+          "notes": "different flavor"
+        }
+      ]
+    },
+    {
+      "id": "cilantro",
+      "name": {
+        "en": "Cilantro / coriander leaves",
+        "te": "కొత్తిమీర",
+        "hi": "हरा धनिया"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "mint",
+          "name": {
+            "en": "Mint leaves",
+            "te": "పుదీనా",
+            "hi": "पुदीना"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "different flavor"
+        },
+        {
+          "ingredient_id": "curry_leaves",
+          "name": {
+            "en": "Curry leaves",
+            "te": "కరివేపాకు",
+            "hi": "करी पत्ता"
+          },
+          "ratio_or_amount": "use cooked",
+          "notes": "not a direct garnish swap"
+        }
+      ]
+    },
+    {
+      "id": "mint",
+      "name": {
+        "en": "Mint leaves",
+        "te": "పుదీనా",
+        "hi": "पुदीना"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "cilantro",
+          "name": {
+            "en": "Cilantro / coriander leaves",
+            "te": "కొత్తిమీర",
+            "hi": "हरा धनिया"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "flavor differs"
+        },
+        {
+          "ingredient_id": "basil",
+          "name": {
+            "en": "Basil",
+            "te": "బాసిల్ ఆకులు",
+            "hi": "तुलसी / बेसिल"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "basil",
+      "name": {
+        "en": "Basil",
+        "te": "బాసిల్ ఆకులు",
+        "hi": "तुलसी / बेसिल"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "mint",
+          "name": {
+            "en": "Mint leaves",
+            "te": "పుదీనా",
+            "hi": "पुदीना"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "stronger flavor"
+        },
+        {
+          "ingredient_id": "oregano",
+          "name": {
+            "en": "Oregano",
+            "te": "ఒరేగానో",
+            "hi": "ओरिगैनो"
+          },
+          "ratio_or_amount": "use half as much",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "oregano",
+      "name": {
+        "en": "Oregano",
+        "te": "ఒరేగానో",
+        "hi": "ओरिगैनो"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "thyme",
+          "name": {
+            "en": "Thyme",
+            "te": "థైమ్",
+            "hi": "थाइम"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "basil",
+          "name": {
+            "en": "Basil",
+            "te": "బాసిల్ ఆకులు",
+            "hi": "तुलसी / बेसिल"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "milder"
+        }
+      ]
+    },
+    {
+      "id": "thyme",
+      "name": {
+        "en": "Thyme",
+        "te": "థైమ్",
+        "hi": "थाइम"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "oregano",
+          "name": {
+            "en": "Oregano",
+            "te": "ఒరేగానో",
+            "hi": "ओरिगैनो"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "stronger"
+        },
+        {
+          "ingredient_id": "rosemary",
+          "name": {
+            "en": "Rosemary",
+            "te": "రోజ్‌మేరీ",
+            "hi": "रोज़मेरी"
+          },
+          "ratio_or_amount": "use half as much",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "rosemary",
+      "name": {
+        "en": "Rosemary",
+        "te": "రోజ్‌మేరీ",
+        "hi": "रोज़मेरी"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "thyme",
+          "name": {
+            "en": "Thyme",
+            "te": "థైమ్",
+            "hi": "थाइम"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "milder"
+        },
+        {
+          "ingredient_id": "oregano",
+          "name": {
+            "en": "Oregano",
+            "te": "ఒరేగానో",
+            "hi": "ओरिगैनो"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "bay_leaf",
+      "name": {
+        "en": "Bay leaf",
+        "te": "బిర్యానీ ఆకు",
+        "hi": "तेज पत्ता"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "thyme",
+          "name": {
+            "en": "Thyme",
+            "te": "థైమ్",
+            "hi": "थाइम"
+          },
+          "ratio_or_amount": "a small pinch",
+          "notes": "remove before serving"
+        },
+        {
+          "ingredient_id": "oregano",
+          "name": {
+            "en": "Oregano",
+            "te": "ఒరేగానో",
+            "hi": "ओरिगैनो"
+          },
+          "ratio_or_amount": "a small pinch",
+          "notes": "different aroma"
+        }
+      ]
+    },
+    {
+      "id": "red_chilli_powder",
+      "name": {
+        "en": "Red chilli powder",
+        "te": "కారం పొడి",
+        "hi": "लाल मिर्च पाउडर"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "paprika",
+          "name": {
+            "en": "Paprika",
+            "te": "పాప్రికా",
+            "hi": "पाप्रिका"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "much milder"
+        },
+        {
+          "ingredient_id": "black_pepper",
+          "name": {
+            "en": "Black pepper",
+            "te": "మిరియాల పొడి",
+            "hi": "काली मिर्च"
+          },
+          "ratio_or_amount": "use to taste",
+          "notes": "different heat"
+        }
+      ]
+    },
+    {
+      "id": "paprika",
+      "name": {
+        "en": "Paprika",
+        "te": "పాప్రికా",
+        "hi": "पाप्रिका"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "red_chilli_powder",
+          "name": {
+            "en": "Red chilli powder",
+            "te": "కారం పొడి",
+            "hi": "लाल मिर्च पाउडर"
+          },
+          "ratio_or_amount": "use less",
+          "notes": "hotter"
+        },
+        {
+          "ingredient_id": "cumin_powder",
+          "name": {
+            "en": "Cumin powder",
+            "te": "జీలకర్ర పొడి",
+            "hi": "जीरा पाउडर"
+          },
+          "ratio_or_amount": "different flavor",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "black_pepper",
+      "name": {
+        "en": "Black pepper",
+        "te": "మిరియాల పొడి",
+        "hi": "काली मिर्च"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "red_chilli_powder",
+          "name": {
+            "en": "Red chilli powder",
+            "te": "కారం పొడి",
+            "hi": "लाल मिर्च पाउडर"
+          },
+          "ratio_or_amount": "use less",
+          "notes": "different heat"
+        },
+        {
+          "ingredient_id": "white_pepper",
+          "name": {
+            "en": "White pepper",
+            "te": "తెల్ల మిరియాలు",
+            "hi": "सफेद मिर्च"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "turmeric",
+      "name": {
+        "en": "Turmeric powder",
+        "te": "పసుపు",
+        "hi": "हल्दी"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "saffron",
+          "name": {
+            "en": "Saffron",
+            "te": "కుంకుమపువ్వు",
+            "hi": "केसर"
+          },
+          "ratio_or_amount": "not equivalent",
+          "notes": "use only for color/aroma"
+        },
+        {
+          "ingredient_id": "paprika",
+          "name": {
+            "en": "Paprika",
+            "te": "పాప్రికా",
+            "hi": "पाप्रिका"
+          },
+          "ratio_or_amount": "color only",
+          "notes": "flavor differs"
+        }
+      ]
+    },
+    {
+      "id": "garam_masala",
+      "name": {
+        "en": "Garam masala",
+        "te": "గరం మసాలా",
+        "hi": "गरम मसाला"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "cumin_powder",
+          "name": {
+            "en": "Cumin powder",
+            "te": "జీలకర్ర పొడి",
+            "hi": "जीरा पाउडर"
+          },
+          "ratio_or_amount": "combine with coriander and cinnamon",
+          "notes": "flavor differs"
+        },
+        {
+          "ingredient_id": "coriander_powder",
+          "name": {
+            "en": "Coriander powder",
+            "te": "ధనియాల పొడి",
+            "hi": "धनिया पाउडर"
+          },
+          "ratio_or_amount": "1:1 only as partial substitute",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "cumin_powder",
+      "name": {
+        "en": "Cumin powder",
+        "te": "జీలకర్ర పొడి",
+        "hi": "जीरा पाउडर"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "cumin_seeds",
+          "name": {
+            "en": "Cumin seeds",
+            "te": "జీలకర్ర",
+            "hi": "जीरा"
+          },
+          "ratio_or_amount": "toast and grind same amount",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "coriander_powder",
+          "name": {
+            "en": "Coriander powder",
+            "te": "ధనియాల పొడి",
+            "hi": "धनिया पाउडर"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "milder"
+        }
+      ]
+    },
+    {
+      "id": "coriander_powder",
+      "name": {
+        "en": "Coriander powder",
+        "te": "ధనియాల పొడి",
+        "hi": "धनिया पाउडर"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "coriander_seeds",
+          "name": {
+            "en": "Coriander seeds",
+            "te": "ధనియాలు",
+            "hi": "धनिया"
+          },
+          "ratio_or_amount": "toast and grind same amount",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "cumin_powder",
+          "name": {
+            "en": "Cumin powder",
+            "te": "జీలకర్ర పొడి",
+            "hi": "जीरा पाउडर"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "stronger"
+        }
+      ]
+    },
+    {
+      "id": "cinnamon",
+      "name": {
+        "en": "Cinnamon",
+        "te": "దాల్చిన చెక్క",
+        "hi": "दालचीनी"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "nutmeg",
+          "name": {
+            "en": "Nutmeg",
+            "te": "జాజికాయ",
+            "hi": "जायफल"
+          },
+          "ratio_or_amount": "use half as much",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "cardamom",
+          "name": {
+            "en": "Cardamom",
+            "te": "ఏలకులు",
+            "hi": "इलायची"
+          },
+          "ratio_or_amount": "use half as much",
+          "notes": "different aroma"
+        }
+      ]
+    },
+    {
+      "id": "cardamom",
+      "name": {
+        "en": "Cardamom",
+        "te": "ఏలకులు",
+        "hi": "इलायची"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "cinnamon",
+          "name": {
+            "en": "Cinnamon",
+            "te": "దాల్చిన చెక్క",
+            "hi": "दालचीनी"
+          },
+          "ratio_or_amount": "use half as much",
+          "notes": "flavor differs"
+        },
+        {
+          "ingredient_id": "nutmeg",
+          "name": {
+            "en": "Nutmeg",
+            "te": "జాజికాయ",
+            "hi": "जायफल"
+          },
+          "ratio_or_amount": "use a pinch",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "cloves",
+      "name": {
+        "en": "Cloves",
+        "te": "లవంగాలు",
+        "hi": "लौंग"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "cinnamon",
+          "name": {
+            "en": "Cinnamon",
+            "te": "దాల్చిన చెక్క",
+            "hi": "दालचीनी"
+          },
+          "ratio_or_amount": "use less",
+          "notes": "flavor differs"
+        },
+        {
+          "ingredient_id": "nutmeg",
+          "name": {
+            "en": "Nutmeg",
+            "te": "జాజికాయ",
+            "hi": "जायफल"
+          },
+          "ratio_or_amount": "use a pinch",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "nutmeg",
+      "name": {
+        "en": "Nutmeg",
+        "te": "జాజికాయ",
+        "hi": "जायफल"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "cinnamon",
+          "name": {
+            "en": "Cinnamon",
+            "te": "దాల్చిన చెక్క",
+            "hi": "दालचीनी"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "flavor differs"
+        },
+        {
+          "ingredient_id": "cardamom",
+          "name": {
+            "en": "Cardamom",
+            "te": "ఏలకులు",
+            "hi": "इलायची"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "floral"
+        }
+      ]
+    },
+    {
+      "id": "saffron",
+      "name": {
+        "en": "Saffron",
+        "te": "కుంకుమపువ్వు",
+        "hi": "केसर"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "turmeric",
+          "name": {
+            "en": "Turmeric powder",
+            "te": "పసుపు",
+            "hi": "हल्दी"
+          },
+          "ratio_or_amount": "tiny pinch for color only",
+          "notes": "flavor differs"
+        },
+        {
+          "ingredient_id": "paprika",
+          "name": {
+            "en": "Paprika",
+            "te": "పాప్రికా",
+            "hi": "पाप्रिका"
+          },
+          "ratio_or_amount": "color only in savory dishes",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "onion",
+      "name": {
+        "en": "Onion",
+        "te": "ఉల్లిపాయ",
+        "hi": "प्याज़"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "shallots",
+          "name": {
+            "en": "Shallots",
+            "te": "చిన్న ఉల్లిపాయలు",
+            "hi": "छोटे प्याज़"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "leek",
+          "name": {
+            "en": "Leek",
+            "te": "లీక్",
+            "hi": "लीक"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "milder"
+        }
+      ]
+    },
+    {
+      "id": "shallots",
+      "name": {
+        "en": "Shallots",
+        "te": "చిన్న ఉల్లిపాయలు",
+        "hi": "छोटे प्याज़"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "onion",
+          "name": {
+            "en": "Onion",
+            "te": "ఉల్లిపాయ",
+            "hi": "प्याज़"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "green_onion",
+          "name": {
+            "en": "Spring onion",
+            "te": "ఉల్లికాడలు",
+            "hi": "हरा प्याज़"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "milder"
+        }
+      ]
+    },
+    {
+      "id": "garlic",
+      "name": {
+        "en": "Garlic",
+        "te": "వెల్లుల్లి",
+        "hi": "लहसुन"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "garlic_powder",
+          "name": {
+            "en": "Garlic powder",
+            "te": "వెల్లుల్లి పొడి",
+            "hi": "लहसुन पाउडर"
+          },
+          "ratio_or_amount": "1/8 tsp powder per clove",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "ginger",
+          "name": {
+            "en": "Ginger",
+            "te": "అల్లం",
+            "hi": "अदरक"
+          },
+          "ratio_or_amount": "not equivalent",
+          "notes": "different flavor"
+        }
+      ]
+    },
+    {
+      "id": "ginger",
+      "name": {
+        "en": "Ginger",
+        "te": "అల్లం",
+        "hi": "अदरक"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "galangal",
+          "name": {
+            "en": "Galangal",
+            "te": "గలంగల్",
+            "hi": "गलंगल"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "citrusy"
+        }
+      ]
+    },
+    {
+      "id": "green_chilli",
+      "name": {
+        "en": "Green chilli",
+        "te": "పచ్చిమిర్చి",
+        "hi": "हरी मिर्च"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "red_chilli_powder",
+          "name": {
+            "en": "Red chilli powder",
+            "te": "కారం పొడి",
+            "hi": "लाल मिर्च पाउडर"
+          },
+          "ratio_or_amount": "use to taste",
+          "notes": "different flavor"
+        },
+        {
+          "ingredient_id": "paprika",
+          "name": {
+            "en": "Paprika",
+            "te": "పాప్రికా",
+            "hi": "पाप्रिका"
+          },
+          "ratio_or_amount": "milder",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "bell_pepper",
+      "name": {
+        "en": "Bell pepper",
+        "te": "క్యాప్సికమ్",
+        "hi": "शिमला मिर्च"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "carrot",
+          "name": {
+            "en": "Carrot",
+            "te": "క్యారెట్",
+            "hi": "गाजर"
+          },
+          "ratio_or_amount": "only in cooked dishes",
+          "notes": "sweeter"
+        },
+        {
+          "ingredient_id": "green_chilli",
+          "name": {
+            "en": "Green chilli",
+            "te": "పచ్చిమిర్చి",
+            "hi": "हरी मिर्च"
+          },
+          "ratio_or_amount": "use less",
+          "notes": "hotter"
+        }
+      ]
+    },
+    {
+      "id": "carrot",
+      "name": {
+        "en": "Carrot",
+        "te": "క్యారెట్",
+        "hi": "गाजर"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "sweet_potato",
+          "name": {
+            "en": "Sweet potato",
+            "te": "చిలగడదుంప",
+            "hi": "शकरकंद"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "sweeter"
+        },
+        {
+          "ingredient_id": "pumpkin",
+          "name": {
+            "en": "Pumpkin",
+            "te": "గుమ్మడికాయ",
+            "hi": "कद्दू"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "softer"
+        }
+      ]
+    },
+    {
+      "id": "potato",
+      "name": {
+        "en": "Potato",
+        "te": "బంగాళాదుంప",
+        "hi": "आलू"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "sweet_potato",
+          "name": {
+            "en": "Sweet potato",
+            "te": "చిలగడదుంప",
+            "hi": "शकरकंद"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "sweeter"
+        },
+        {
+          "ingredient_id": "cauliflower",
+          "name": {
+            "en": "Cauliflower",
+            "te": "కాలీఫ్లవర్",
+            "hi": "फूलगोभी"
+          },
+          "ratio_or_amount": "1:1 mashed",
+          "notes": "lighter"
+        }
+      ]
+    },
+    {
+      "id": "sweet_potato",
+      "name": {
+        "en": "Sweet potato",
+        "te": "చిలగడదుంప",
+        "hi": "शकरकंद"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "potato",
+          "name": {
+            "en": "Potato",
+            "te": "బంగాళాదుంప",
+            "hi": "आलू"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "less sweet"
+        },
+        {
+          "ingredient_id": "pumpkin",
+          "name": {
+            "en": "Pumpkin",
+            "te": "గుమ్మడికాయ",
+            "hi": "कद्दू"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "softer"
+        }
+      ]
+    },
+    {
+      "id": "spinach",
+      "name": {
+        "en": "Spinach",
+        "te": "పాలకూర",
+        "hi": "पालक"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "kale",
+          "name": {
+            "en": "Kale",
+            "te": "కేల్ ఆకులు",
+            "hi": "केल"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "firmer"
+        },
+        {
+          "ingredient_id": "cilantro",
+          "name": {
+            "en": "Cilantro / coriander leaves",
+            "te": "కొత్తిమీర",
+            "hi": "हरा धनिया"
+          },
+          "ratio_or_amount": "not equivalent",
+          "notes": "use only in some chutneys"
+        }
+      ]
+    },
+    {
+      "id": "mushroom",
+      "name": {
+        "en": "Mushroom",
+        "te": "పుట్టగొడుగు",
+        "hi": "मशरूम"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "tofu",
+          "name": {
+            "en": "Tofu",
+            "te": "టోఫు",
+            "hi": "टोफू"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "less earthy"
+        },
+        {
+          "ingredient_id": "eggplant",
+          "name": {
+            "en": "Eggplant",
+            "te": "వంకాయ",
+            "hi": "बैंगन"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "softer"
+        }
+      ]
+    },
+    {
+      "id": "cauliflower",
+      "name": {
+        "en": "Cauliflower",
+        "te": "కాలీఫ్లవర్",
+        "hi": "फूलगोभी"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "broccoli",
+          "name": {
+            "en": "Broccoli",
+            "te": "బ్రోకలీ",
+            "hi": "ब्रोकली"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "stronger flavor"
+        },
+        {
+          "ingredient_id": "potato",
+          "name": {
+            "en": "Potato",
+            "te": "బంగాళాదుంప",
+            "hi": "आलू"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "starchier"
+        }
+      ]
+    },
+    {
+      "id": "broccoli",
+      "name": {
+        "en": "Broccoli",
+        "te": "బ్రోకలీ",
+        "hi": "ब्रोकली"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "cauliflower",
+          "name": {
+            "en": "Cauliflower",
+            "te": "కాలీఫ్లవర్",
+            "hi": "फूलगोभी"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "green_beans",
+          "name": {
+            "en": "Green beans",
+            "te": "చిక్కుడు కాయలు",
+            "hi": "हरी फलियाँ"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "different texture"
+        }
+      ]
+    },
+    {
+      "id": "green_beans",
+      "name": {
+        "en": "Green beans",
+        "te": "చిక్కుడు కాయలు",
+        "hi": "हरी फलियाँ"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "peas",
+          "name": {
+            "en": "Green peas",
+            "te": "బఠాణీలు",
+            "hi": "हरे मटर"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "sweeter"
+        },
+        {
+          "ingredient_id": "broccoli",
+          "name": {
+            "en": "Broccoli",
+            "te": "బ్రోకలీ",
+            "hi": "ब्रोकली"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "different texture"
+        }
+      ]
+    },
+    {
+      "id": "peas",
+      "name": {
+        "en": "Green peas",
+        "te": "బఠాణీలు",
+        "hi": "हरे मटर"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "green_beans",
+          "name": {
+            "en": "Green beans",
+            "te": "చిక్కుడు కాయలు",
+            "hi": "हरी फलियाँ"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "less sweet"
+        },
+        {
+          "ingredient_id": "chickpeas",
+          "name": {
+            "en": "Chickpeas",
+            "te": "శెనగలు",
+            "hi": "काबुली चना"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "firmer"
+        }
+      ]
+    },
+    {
+      "id": "chickpeas",
+      "name": {
+        "en": "Chickpeas",
+        "te": "శెనగలు",
+        "hi": "काबुली चना"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "kidney_beans",
+          "name": {
+            "en": "Kidney beans",
+            "te": "రాజ్మా",
+            "hi": "राजमा"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "softer"
+        },
+        {
+          "ingredient_id": "lentils",
+          "name": {
+            "en": "Lentils",
+            "te": "పప్పులు",
+            "hi": "दाल"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "cook time differs"
+        }
+      ]
+    },
+    {
+      "id": "kidney_beans",
+      "name": {
+        "en": "Kidney beans",
+        "te": "రాజ్మా",
+        "hi": "राजमा"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "chickpeas",
+          "name": {
+            "en": "Chickpeas",
+            "te": "శెనగలు",
+            "hi": "काबुली चना"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": ""
+        },
+        {
+          "ingredient_id": "lentils",
+          "name": {
+            "en": "Lentils",
+            "te": "పప్పులు",
+            "hi": "दाल"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "texture differs"
+        }
+      ]
+    },
+    {
+      "id": "lentils",
+      "name": {
+        "en": "Lentils",
+        "te": "పప్పులు",
+        "hi": "दाल"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "moong_dal",
+          "name": {
+            "en": "Split yellow mung dal",
+            "te": "పెసరపప్పు",
+            "hi": "मूंग दाल"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "cooking time varies"
+        },
+        {
+          "ingredient_id": "chickpeas",
+          "name": {
+            "en": "Chickpeas",
+            "te": "శెనగలు",
+            "hi": "काबुली चना"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "longer cooking"
+        }
+      ]
+    },
+    {
+      "id": "moong_dal",
+      "name": {
+        "en": "Split yellow mung dal",
+        "te": "పెసరపప్పు",
+        "hi": "मूंग दाल"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "lentils",
+          "name": {
+            "en": "Lentils",
+            "te": "పప్పులు",
+            "hi": "दाल"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "cooking time varies"
+        },
+        {
+          "ingredient_id": "urad_dal",
+          "name": {
+            "en": "Split black gram",
+            "te": "మినపప్పు",
+            "hi": "उड़द दाल"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "creamier"
+        }
+      ]
+    },
+    {
+      "id": "urad_dal",
+      "name": {
+        "en": "Split black gram",
+        "te": "మినపప్పు",
+        "hi": "उड़द दाल"
+      },
+      "substitutions": [
+        {
+          "ingredient_id": "moong_dal",
+          "name": {
+            "en": "Split yellow mung dal",
+            "te": "పెసరపప్పు",
+            "hi": "मूंग दाल"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "lighter texture"
+        },
+        {
+          "ingredient_id": "lentils",
+          "name": {
+            "en": "Lentils",
+            "te": "పప్పులు",
+            "hi": "दाल"
+          },
+          "ratio_or_amount": "1:1",
+          "notes": "texture differs"
+        }
+      ]
+    }
+  ]
+}
