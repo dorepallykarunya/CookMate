@@ -93,7 +93,14 @@ object AssetRecipeLoader {
             Log.e(TAG, "Failed to load $RECIPES_ASSET_PATH", e)
             emptyList()
         }
-        val combined = (assetRecipes + SampleRecipes.list).distinctBy { it.id }
+
+        val assetIds = assetRecipes.map { it.id.trim().lowercase() }.toSet()
+        val uniqueSampleRecipes = SampleRecipes.list.map { sample ->
+            val key = sample.id.trim().lowercase()
+            if (key in assetIds) sample.copy(id = "sample_${sample.id}") else sample
+        }
+
+        val combined = (uniqueSampleRecipes + assetRecipes).distinctBy { it.id.trim().lowercase() }
         Log.d(
             TAG,
             "Loaded assetRecipes=${assetRecipes.size}, sampleRecipes=${SampleRecipes.list.size}, total=${combined.size}"

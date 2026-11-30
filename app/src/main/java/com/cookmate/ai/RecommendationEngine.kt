@@ -1,6 +1,5 @@
 package com.cookmate.ai
 
-import com.cookmate.model.AppLanguage
 import com.cookmate.model.Recipe
 import com.cookmate.model.UserSessionState
 import java.util.Locale
@@ -191,6 +190,15 @@ object RecommendationEngine {
         return canonicalIngredient(result)
     }
 
+    private fun normalizeFoodType(value: String): String {
+        val normalized = normalizeText(value)
+        return when {
+            "light" in normalized -> "light"
+            "heavy" in normalized -> "heavy"
+            else -> normalized
+        }
+    }
+
     private fun ingredientsMatch(
         recipeIngredient: String,
         availableIngredient: String
@@ -298,7 +306,7 @@ object RecommendationEngine {
             }
 
             "weight loss" in rawGoal || "low carb" in rawGoal -> {
-                val isHeavy = recipe.foodType.equals("Heavy", ignoreCase = true)
+                val isHeavy = normalizeFoodType(recipe.foodType) == "heavy"
                 val isDeepFried = "deep fry" in titleAndStepsText || "deep-fry" in titleAndStepsText
                 val hasSugar = normalizedIngs.any { it in setOf("sugar", "jaggery", "condensed milk") }
                 !isHeavy && !isDeepFried && !hasSugar
@@ -324,7 +332,7 @@ object RecommendationEngine {
             }
 
             "weight gain" in rawGoal -> {
-                !recipe.foodType.equals("Light", ignoreCase = true)
+                normalizeFoodType(recipe.foodType) != "light"
             }
 
             "kid" in rawGoal -> {
@@ -426,11 +434,8 @@ object RecommendationEngine {
             }
             .filter { recipe ->
                 session.foodType.isBlank() ||
-                        session.foodType == "All" ||
-                        recipe.foodType.equals(
-                            session.foodType,
-                            ignoreCase = true
-                        )
+                        session.foodType.equals("All", ignoreCase = true) ||
+                        normalizeFoodType(recipe.foodType) == normalizeFoodType(session.foodType)
             }
             .filter { recipe ->
                 session.category.isBlank() ||

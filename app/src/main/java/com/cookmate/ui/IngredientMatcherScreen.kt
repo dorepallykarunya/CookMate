@@ -506,7 +506,7 @@ fun IngredientMatcherScreen(
             }
 
             // Matched Recipe Cards with Animated Match Bar
-            items(recommendations.take(40)) { item ->
+            items(recommendations.take(40), key = { it.recipe.id }) { item ->
                 val recipe = item.recipe
                 val dotColor = if (recipe.isVeg) Color(0xFF2E7D32) else Color(0xFFC62828)
                 val title = recipe.title[lang] ?: recipe.title[AppLanguage.ENGLISH].orEmpty()
@@ -553,11 +553,7 @@ fun IngredientMatcherScreen(
                             }
                             Spacer(Modifier.width(8.dp))
                             Text(
-                                text = when (lang) {
-                                    AppLanguage.TELUGU -> "${item.matchPercent}%"
-                                    AppLanguage.HINDI -> "${item.matchPercent}%"
-                                    else -> "${item.matchPercent}%"
-                                },
+                                text = "${item.matchPercent}%",
                                 color = matchBarColor,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp
@@ -576,11 +572,12 @@ fun IngredientMatcherScreen(
                         )
 
                         Spacer(Modifier.height(6.dp))
+                        val regionSuffix = recipe.region?.takeIf { it.isNotBlank() }?.let { " • $it" }.orEmpty()
                         Text(
                             text = when (lang) {
-                                AppLanguage.TELUGU -> "${recipe.cuisine} • ${recipe.prepTimeMins} నిమిషాలు • సుమారు ₹${item.estimatedCostRs}"
-                                AppLanguage.HINDI -> "${recipe.cuisine} • ${recipe.prepTimeMins} मिनट • लगभग ₹${item.estimatedCostRs}"
-                                else -> "${recipe.cuisine} • ${recipe.prepTimeMins} mins • Est. ₹${item.estimatedCostRs}"
+                                AppLanguage.TELUGU -> "${recipe.cuisine}$regionSuffix • ${recipe.prepTimeMins} నిమిషాలు • సుమారు ₹${item.estimatedCostRs}"
+                                AppLanguage.HINDI -> "${recipe.cuisine}$regionSuffix • ${recipe.prepTimeMins} मिनट • लगभग ₹${item.estimatedCostRs}"
+                                else -> "${recipe.cuisine}$regionSuffix • ${recipe.prepTimeMins} mins • Est. ₹${item.estimatedCostRs}"
                             },
                             fontSize = 12.sp,
                             color = DarkText.copy(alpha = 0.7f)

@@ -284,8 +284,19 @@ fun RecipeExploreScreen(
                         }
                     }
 
-                    // Row 2: Cuisine Chips
-                    val cuisines = listOf("All", "Telugu", "Tamil Nadu", "Maharashtra", "North Indian", "Chinese", "Continental")
+                    // Row 2: Cuisine Chips (Including SampleRecipes Cuisines)
+                    val cuisines = listOf(
+                        "All",
+                        "Telugu",
+                        "Tamil Nadu",
+                        "Maharashtra",
+                        "North Indian",
+                        "Chinese",
+                        "Continental",
+                        "International",
+                        "Street Food",
+                        "World Street Food"
+                    )
                     LazyRow(
                         contentPadding = PaddingValues(horizontal = 16.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
