@@ -10,6 +10,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.cookmate.database.AssetRecipeLoader
 import com.cookmate.database.SessionStorage
+import com.cookmate.database.UserRecipeStorage
 import com.cookmate.model.AppLanguage
 import com.cookmate.model.Recipe
 import com.cookmate.ui.*
@@ -32,7 +33,11 @@ fun CookMateApp() {
     val navController = rememberNavController()
     val allRecipes = remember { AssetRecipeLoader.loadAllRecipes(context, forceReload = true) }
 
-    val userRecipes = remember { mutableStateListOf<Recipe>() }
+    val userRecipes = remember {
+        mutableStateListOf<Recipe>().apply {
+            addAll(UserRecipeStorage.loadRecipes(context))
+        }
+    }
     val combinedRecipes = userRecipes + allRecipes
 
     var session by remember { mutableStateOf(SessionStorage.loadSession(context)) }
@@ -158,25 +163,41 @@ fun CookMateApp() {
                 onBack = { navController.navigateUp() }
             )
         }
-        // 4. Add Your Recipes
+        // 4. Add Your Recipes (Created & Saved)
         composable("my_recipes") {
             AddYourRecipesScreen(
                 language = session.language,
                 userRecipes = userRecipes,
-                onAddRecipe = { newRecipe -> userRecipes.add(0, newRecipe) },
+                recipes = combinedRecipes,
+                onAddRecipe = { newRecipe ->
+                    userRecipes.add(0, newRecipe)
+                    UserRecipeStorage.saveRecipes(context, userRecipes)
+                },
                 onSelectRecipe = { openRecipe(it) },
-                onDeleteRecipe = { userRecipes.remove(it) },
-                onBack = { navController.navigateUp() }
+                onDeleteRecipe = { target ->
+                    userRecipes.remove(target)
+                    UserRecipeStorage.saveRecipes(context, userRecipes)
+                },
+                onBack = { navController.navigateUp() },
+                onLanguageSelected = { updateLanguage(it) }
             )
         }
         composable("recent_recipes") {
             AddYourRecipesScreen(
                 language = session.language,
                 userRecipes = userRecipes,
-                onAddRecipe = { newRecipe -> userRecipes.add(0, newRecipe) },
+                recipes = combinedRecipes,
+                onAddRecipe = { newRecipe ->
+                    userRecipes.add(0, newRecipe)
+                    UserRecipeStorage.saveRecipes(context, userRecipes)
+                },
                 onSelectRecipe = { openRecipe(it) },
-                onDeleteRecipe = { userRecipes.remove(it) },
-                onBack = { navController.navigateUp() }
+                onDeleteRecipe = { target ->
+                    userRecipes.remove(target)
+                    UserRecipeStorage.saveRecipes(context, userRecipes)
+                },
+                onBack = { navController.navigateUp() },
+                onLanguageSelected = { updateLanguage(it) }
             )
         }
         composable("recipe_detail") {
