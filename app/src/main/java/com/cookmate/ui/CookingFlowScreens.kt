@@ -581,51 +581,78 @@ private fun detectHealthGoalFilter(q: String): HealthGoalFilter? {
         "toor dal", "chickpea", "rajma", "lentil", "curd", "milk", "peanut"
     )
 
-    return when {
-        "diabet" in q || "sugar" in q || "మధుమేహం" in q || "డయాబెటిక్" in q || "मधुमेह" in q || "डायबिटीज" in q -> {
-            HealthGoalFilter("Diabetic Friendly") { recipe ->
-                val ingText = recipe.ingredients.joinToString(" ").lowercase()
-                val hasSugar = sugarOrSweetWords.any { ingText.contains(it) }
-                val isSweet = recipe.category.equals("Sweets", ignoreCase = true) ||
-                        recipe.mealType.equals("Dessert", ignoreCase = true)
-                !hasSugar && !isSweet
+    val predicates = mutableListOf<(Recipe) -> Boolean>()
+    val labels = mutableListOf<String>()
+
+    fun matchesSingleGoal(goalText: String): HealthGoalFilter? {
+        return when {
+            "diabet" in goalText || "sugar" in goalText || "మధుమేహం" in goalText || "డయాబెటిక్" in goalText || "मधुमेह" in goalText || "डायबिटीज" in goalText -> {
+                HealthGoalFilter("Diabetic Friendly") { recipe ->
+                    val ingText = recipe.ingredients.joinToString(" ").lowercase()
+                    val hasSugar = sugarOrSweetWords.any { ingText.contains(it) }
+                    val isSweet = recipe.category.equals("Sweets", ignoreCase = true) ||
+                            recipe.mealType.equals("Dessert", ignoreCase = true)
+                    !hasSugar && !isSweet
+                }
+            }
+
+            "weight loss" in goalText || "low carb" in goalText || "బరువు తగ్గ" in goalText || "वजन घटा" in goalText -> {
+                HealthGoalFilter("Weight Loss") { recipe ->
+                    val ingText = recipe.ingredients.joinToString(" ").lowercase()
+                    val stepsText = recipe.baseSteps.values.flatten().joinToString(" ").lowercase()
+                    val hasSugar = setOf("sugar", "jaggery", "condensed milk").any { ingText.contains(it) }
+                    val isDeepFried = "deep fry" in stepsText || "deep-fry" in stepsText
+                    !recipe.foodType.equals("Heavy Food", ignoreCase = true) && !hasSugar && !isDeepFried
+                }
+            }
+
+            "heart" in goalText || "cholesterol" in goalText || "bp" in goalText || "గుండె" in goalText || "हृदय" in goalText -> {
+                HealthGoalFilter("Heart Healthy") { recipe ->
+                    val ingText = recipe.ingredients.joinToString(" ").lowercase()
+                    val stepsText = recipe.baseSteps.values.flatten().joinToString(" ").lowercase()
+                    val hasRichFat = heavyOrFriedWords.any { ingText.contains(it) }
+                    val isDeepFried = "deep fry" in stepsText || "deep-fry" in stepsText
+                    !hasRichFat && !isDeepFried
+                }
+            }
+
+            "high protein" in goalText || "protein" in goalText || "ప్రోటీన్" in goalText || "प्रोटीन" in goalText -> {
+                HealthGoalFilter("High Protein") { recipe ->
+                    val ingText = recipe.ingredients.joinToString(" ").lowercase()
+                    highProteinWords.any { ingText.contains(it) }
+                }
+            }
+
+            "kid" in goalText || "children" in goalText || "పిల్లల" in goalText || "बच्च" in goalText -> {
+                HealthGoalFilter("Kid Friendly") { recipe ->
+                    !recipe.baseSpice.equals("Spicy", ignoreCase = true)
+                }
+            }
+
+            else -> null
+        }
+    }
+
+    q.split(",").map { it.trim() }.filter { it.isNotEmpty() }.forEach { part ->
+        matchesSingleGoal(part)?.let { match ->
+            if (match.label !in labels) {
+                labels.add(match.label)
+                predicates.add(match.predicate)
             }
         }
+    }
 
-        "weight loss" in q || "low carb" in q || "బరువు తగ్గ" in q || "वजन घटा" in q -> {
-            HealthGoalFilter("Weight Loss") { recipe ->
-                val ingText = recipe.ingredients.joinToString(" ").lowercase()
-                val stepsText = recipe.baseSteps.values.flatten().joinToString(" ").lowercase()
-                val hasSugar = setOf("sugar", "jaggery", "condensed milk").any { ingText.contains(it) }
-                val isDeepFried = "deep fry" in stepsText || "deep-fry" in stepsText
-                !recipe.foodType.equals("Heavy Food", ignoreCase = true) && !hasSugar && !isDeepFried
-            }
+    if (predicates.isEmpty()) {
+        matchesSingleGoal(q)?.let { match ->
+            labels.add(match.label)
+            predicates.add(match.predicate)
         }
+    }
 
-        "heart" in q || "cholesterol" in q || "bp" in q || "గుండె" in q || "हृदय" in q -> {
-            HealthGoalFilter("Heart Healthy") { recipe ->
-                val ingText = recipe.ingredients.joinToString(" ").lowercase()
-                val stepsText = recipe.baseSteps.values.flatten().joinToString(" ").lowercase()
-                val hasRichFat = heavyOrFriedWords.any { ingText.contains(it) }
-                val isDeepFried = "deep fry" in stepsText || "deep-fry" in stepsText
-                !hasRichFat && !isDeepFried
-            }
-        }
+    if (predicates.isEmpty()) return null
 
-        "high protein" in q || "protein" in q || "ప్రోటీన్" in q || "प्रोटीन" in q -> {
-            HealthGoalFilter("High Protein") { recipe ->
-                val ingText = recipe.ingredients.joinToString(" ").lowercase()
-                highProteinWords.any { ingText.contains(it) }
-            }
-        }
-
-        "kid" in q || "children" in q || "పిల్లల" in q || "बच्च" in q -> {
-            HealthGoalFilter("Kid Friendly") { recipe ->
-                !recipe.baseSpice.equals("Spicy", ignoreCase = true)
-            }
-        }
-
-        else -> null
+    return HealthGoalFilter(labels.joinToString(" + ")) { recipe ->
+        predicates.all { pred -> pred(recipe) }
     }
 }
 
@@ -1510,6 +1537,44 @@ fun RecipeDetailAndVoiceScreen(
     }
 }
 
+private fun toggleHealthGoalSelection(current: Set<String>, clickedKey: String): Set<String> {
+    return if (clickedKey == "No Preference") {
+        setOf("No Preference")
+    } else {
+        val withoutDefault = current - "No Preference"
+        val updated = if (clickedKey in withoutDefault) {
+            withoutDefault - clickedKey
+        } else {
+            withoutDefault + clickedKey
+        }
+        updated.ifEmpty { setOf("No Preference") }
+    }
+}
+
+private fun parseHealthGoalKeys(rawGoal: String): Set<String> {
+    val tokens = rawGoal
+        .split(",")
+        .map { it.trim() }
+        .filter { it.isNotEmpty() && !it.equals("None", ignoreCase = true) }
+        .toSet()
+    return tokens.ifEmpty { setOf("No Preference") }
+}
+
+private fun healthGoalEmoji(key: String): String {
+    return when (key) {
+        "No Preference" -> "✨"
+        "Weight Loss" -> "⚖️"
+        "Weight Gain" -> "📈"
+        "High Protein" -> "💪"
+        "Low Carb" -> "🥗"
+        "Diabetic Friendly" -> "🩸"
+        "Heart Healthy" -> "🫀"
+        "Kid Friendly" -> "🧒"
+        else -> "🌿"
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun HealthProfileScreen(
     language: AppLanguage,
@@ -1518,8 +1583,23 @@ fun HealthProfileScreen(
     onBack: () -> Unit,
     onLanguageSelected: ((AppLanguage) -> Unit)? = null
 ) {
+    val haptics = LocalHapticFeedback.current
+
     val goalOptions = remember {
         listOf(
+            HealthGoalOption(
+                key = "No Preference",
+                title = mapOf(
+                    AppLanguage.ENGLISH to "No Preference",
+                    AppLanguage.TELUGU to "ప్రత్యేక ప్రాధాన్యత లేదు",
+                    AppLanguage.HINDI to "कोई विशेष प्राथमिकता नहीं"
+                ),
+                description = mapOf(
+                    AppLanguage.ENGLISH to "Show all recipes without health restrictions",
+                    AppLanguage.TELUGU to "ఆరోగ్య పరిమితులు లేకుండా అన్ని వంటకాలను చూపించు",
+                    AppLanguage.HINDI to "बिना किसी स्वास्थ्य प्रतिबंध के सभी रेसिपी दिखाएं"
+                )
+            ),
             HealthGoalOption(
                 key = "Weight Loss",
                 title = mapOf(
@@ -1610,33 +1690,34 @@ fun HealthProfileScreen(
                     AppLanguage.TELUGU to "తక్కువ కారం మరియు పిల్లలకు నచ్చే రుచికరమైన వంటకాలు",
                     AppLanguage.HINDI to "कम मसालेदार और बच्चों के लिए आसान व्यंजन"
                 )
-            ),
-            HealthGoalOption(
-                key = "No Preference",
-                title = mapOf(
-                    AppLanguage.ENGLISH to "No Preference",
-                    AppLanguage.TELUGU to "ప్రత్యేక ప్రాధాన్యత లేదు",
-                    AppLanguage.HINDI to "कोई विशेष प्राथमिकता नहीं"
-                ),
-                description = mapOf(
-                    AppLanguage.ENGLISH to "Show all recipes without health restrictions",
-                    AppLanguage.TELUGU to "ఆరోగ్య పరిమితులు లేకుండా అన్ని వంటకాలను చూపించు",
-                    AppLanguage.HINDI to "बिना किसी स्वास्थ्य प्रतिबंध के सभी रेसिपी दिखाएं"
-                )
             )
         )
     }
 
-    var selectedKey by remember(currentGoal) {
-        mutableStateOf(
-            if (currentGoal == "None" || currentGoal.isBlank()) "No Preference" else currentGoal
-        )
+    var selectedKeys by remember(currentGoal) {
+        mutableStateOf(parseHealthGoalKeys(currentGoal))
     }
     var showSavedDialog by remember { mutableStateOf(false) }
 
-    val selectedOption = goalOptions.firstOrNull { it.key.equals(selectedKey, ignoreCase = true) }
-        ?: goalOptions.last()
-    val localizedSelectedGoal = selectedOption.title[language] ?: selectedOption.key
+    val activeGoalKeys = remember(selectedKeys) {
+        selectedKeys.filter { it != "No Preference" }
+    }
+    val activeGoalCount = activeGoalKeys.size
+    val serializedGoal = if (activeGoalCount == 0) {
+        "No Preference"
+    } else {
+        activeGoalKeys.joinToString(", ")
+    }
+
+    val localizedSelectedGoal = remember(selectedKeys, language, goalOptions) {
+        if (activeGoalCount == 0) {
+            goalOptions.first { it.key == "No Preference" }.title[language] ?: "No Preference"
+        } else {
+            activeGoalKeys.joinToString(", ") { key ->
+                goalOptions.firstOrNull { it.key.equals(key, ignoreCase = true) }?.title?.get(language) ?: key
+            }
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -1653,46 +1734,176 @@ fun HealthProfileScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 20.dp, vertical = 12.dp),
+                .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
             LazyColumn(
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                items(goalOptions) { option ->
-                    val isSelected = selectedKey.equals(option.key, ignoreCase = true)
+                item {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(containerColor = PrimaryOrange),
+                        shape = RoundedCornerShape(20.dp),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 5.dp)
+                    ) {
+                        Column(modifier = Modifier.padding(18.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = when (language) {
+                                        AppLanguage.TELUGU -> "ఆరోగ్య లక్ష్యాలు"
+                                        AppLanguage.HINDI -> "स्वास्थ्य लक्ष्य"
+                                        else -> "Health & Nutrition Goals"
+                                    },
+                                    color = Color.White,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 19.sp
+                                )
+                                Surface(
+                                    color = Color.White.copy(alpha = 0.22f),
+                                    shape = RoundedCornerShape(99.dp)
+                                ) {
+                                    Text(
+                                        text = if (activeGoalCount == 0) {
+                                            when (language) {
+                                                AppLanguage.TELUGU -> "సాధారణం"
+                                                AppLanguage.HINDI -> "सामान्य"
+                                                else -> "Standard"
+                                            }
+                                        } else {
+                                            when (language) {
+                                                AppLanguage.TELUGU -> "$activeGoalCount ఎంచుకున్నారు"
+                                                AppLanguage.HINDI -> "$activeGoalCount चुने गए"
+                                                else -> "$activeGoalCount Active"
+                                            }
+                                        },
+                                        color = Color.White,
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
+                                    )
+                                }
+                            }
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                text = when (language) {
+                                    AppLanguage.TELUGU -> "మీరు ఒకటి కంటే ఎక్కువ లక్ష్యాలను ఎంచుకోవచ్చు. 'ప్రత్యేక ప్రాధాన్యత లేదు' ఎంచుకుంటే మిగిలినవి రద్దవుతాయి."
+                                    AppLanguage.HINDI -> "आप एक से अधिक विकल्प चुन सकते हैं। 'कोई विशेष प्राथमिकता नहीं' चुनने पर अन्य विकल्प हट जाएंगे।"
+                                    else -> "Select multiple goals to combine dietary filters. Choosing 'No Preference' resets to standard mode."
+                                },
+                                color = Color.White.copy(alpha = 0.92f),
+                                fontSize = 12.sp,
+                                lineHeight = 17.sp
+                            )
+
+                            if (activeGoalCount > 0) {
+                                Spacer(Modifier.height(12.dp))
+                                FlowRow(
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    activeGoalKeys.forEach { key ->
+                                        val label = goalOptions.firstOrNull { it.key == key }?.title?.get(language) ?: key
+                                        Surface(
+                                            color = CardWhite,
+                                            shape = RoundedCornerShape(99.dp),
+                                            modifier = Modifier.clickable {
+                                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                selectedKeys = toggleHealthGoalSelection(selectedKeys, key)
+                                            }
+                                        ) {
+                                            Text(
+                                                text = "${healthGoalEmoji(key)} $label  ✕",
+                                                color = PrimaryOrange,
+                                                fontSize = 11.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                items(goalOptions, key = { it.key }) { option ->
+                    val isSelected = option.key in selectedKeys
+                    val isDefaultOption = option.key == "No Preference"
+                    val accentColor = if (isDefaultOption) RoboBlue else PrimaryOrange
+                    val cardBg = if (isSelected) accentColor.copy(alpha = 0.10f) else CardWhite
+                    val borderColor = if (isSelected) accentColor else Color.LightGray.copy(alpha = 0.5f)
+                    val badgeBg = if (isSelected) accentColor else Color.LightGray.copy(alpha = 0.25f)
+
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { selectedKey = option.key },
-                        colors = CardDefaults.cardColors(containerColor = CardWhite),
-                        shape = RoundedCornerShape(12.dp)
+                            .clickable {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                selectedKeys = toggleHealthGoalSelection(selectedKeys, option.key)
+                            },
+                        colors = CardDefaults.cardColors(containerColor = cardBg),
+                        border = androidx.compose.foundation.BorderStroke(
+                            width = if (isSelected) 2.dp else 1.dp,
+                            color = borderColor
+                        ),
+                        shape = RoundedCornerShape(16.dp),
+                        elevation = CardDefaults.cardElevation(defaultElevation = if (isSelected) 4.dp else 1.dp)
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 12.dp, vertical = 8.dp)
+                                .padding(horizontal = 14.dp, vertical = 12.dp)
                         ) {
-                            RadioButton(
-                                selected = isSelected,
-                                onClick = { selectedKey = option.key },
-                                colors = RadioButtonDefaults.colors(selectedColor = PrimaryOrange)
-                            )
-                            Spacer(Modifier.width(8.dp))
+                            Surface(
+                                color = if (isSelected) accentColor.copy(alpha = 0.16f) else CreamBackground,
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.size(44.dp)
+                            ) {
+                                Box(contentAlignment = Alignment.Center) {
+                                    Text(text = healthGoalEmoji(option.key), fontSize = 20.sp)
+                                }
+                            }
+
+                            Spacer(Modifier.width(12.dp))
+
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = option.title[language] ?: option.key,
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = DarkText
+                                    color = if (isSelected) accentColor else DarkText
                                 )
+                                Spacer(Modifier.height(2.dp))
                                 Text(
                                     text = option.description[language].orEmpty(),
                                     fontSize = 12.sp,
-                                    color = DarkText.copy(alpha = 0.7f)
+                                    color = DarkText.copy(alpha = 0.72f),
+                                    lineHeight = 16.sp
                                 )
+                            }
+
+                            Spacer(Modifier.width(10.dp))
+
+                            Surface(
+                                color = badgeBg,
+                                shape = RoundedCornerShape(99.dp),
+                                modifier = Modifier.size(28.dp)
+                            ) {
+                                Box(contentAlignment = Alignment.Center) {
+                                    Text(
+                                        text = if (isSelected) "✓" else "",
+                                        color = Color.White,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 14.sp
+                                    )
+                                }
                             }
                         }
                     }
@@ -1704,18 +1915,27 @@ fun HealthProfileScreen(
                 onClick = { showSavedDialog = true },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(52.dp),
+                    .height(54.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = PrimaryOrange),
-                shape = RoundedCornerShape(14.dp)
+                shape = RoundedCornerShape(14.dp),
+                elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
             ) {
-                Text(LocalizationHelper.getString("save", language), fontSize = 16.sp)
+                Text(
+                    text = if (activeGoalCount == 0) {
+                        LocalizationHelper.getString("save", language)
+                    } else {
+                        "${LocalizationHelper.getString("save", language)} ($activeGoalCount)"
+                    },
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold
+                )
             }
         }
     }
 
     if (showSavedDialog) {
         AlertDialog(
-            onDismissRequest = { onSaveGoal(selectedKey) },
+            onDismissRequest = { onSaveGoal(serializedGoal) },
             containerColor = CardWhite,
             icon = { Text("🤖", fontSize = 36.sp) },
             text = {
@@ -1729,7 +1949,7 @@ fun HealthProfileScreen(
             },
             confirmButton = {
                 Button(
-                    onClick = { onSaveGoal(selectedKey) },
+                    onClick = { onSaveGoal(serializedGoal) },
                     colors = ButtonDefaults.buttonColors(containerColor = PrimaryOrange)
                 ) {
                     Text("OK")

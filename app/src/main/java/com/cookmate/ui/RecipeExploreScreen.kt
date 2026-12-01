@@ -29,6 +29,195 @@ import com.cookmate.model.Recipe
 import com.cookmate.model.UserSessionState
 import com.cookmate.ui.theme.*
 
+private fun localizedMealLabel(key: String, lang: AppLanguage): String = when (key) {
+    "Breakfast" -> when (lang) {
+        AppLanguage.TELUGU -> "టిఫిన్"
+        AppLanguage.HINDI -> "नाश्ता"
+        else -> "Breakfast"
+    }
+    "Lunch" -> when (lang) {
+        AppLanguage.TELUGU -> "భోజనం"
+        AppLanguage.HINDI -> "दोपहर का भोजन"
+        else -> "Lunch"
+    }
+    "Dinner" -> when (lang) {
+        AppLanguage.TELUGU -> "రాత్రి భోజనం"
+        AppLanguage.HINDI -> "रात का खाना"
+        else -> "Dinner"
+    }
+    "Snacks" -> when (lang) {
+        AppLanguage.TELUGU -> "స్నాక్స్"
+        AppLanguage.HINDI -> "स्नैक्स"
+        else -> "Snacks"
+    }
+    else -> key
+}
+
+private fun localizedSpiceLabel(key: String, lang: AppLanguage): String = when (key) {
+    "Spicy" -> when (lang) {
+        AppLanguage.TELUGU -> "🌶️ కారం"
+        AppLanguage.HINDI -> "🌶️ तीखा"
+        else -> "🌶️ Spicy"
+    }
+    "Less Spicy" -> when (lang) {
+        AppLanguage.TELUGU -> "🌿 తక్కువ కారం"
+        AppLanguage.HINDI -> "🌿 कम तीखा"
+        else -> "🌿 Less Spicy"
+    }
+    "Medium" -> when (lang) {
+        AppLanguage.TELUGU -> "మధ్యస్థం"
+        AppLanguage.HINDI -> "मध्यम"
+        else -> "Medium"
+    }
+    else -> key
+}
+
+private fun localizedCuisineLabel(key: String, lang: AppLanguage): String = when (key) {
+    "All" -> when (lang) {
+        AppLanguage.TELUGU -> "అన్ని వంటకాలు"
+        AppLanguage.HINDI -> "सभी व्यंजन"
+        else -> "All Cuisines"
+    }
+    "Telugu" -> when (lang) {
+        AppLanguage.TELUGU -> "తెలుగు"
+        AppLanguage.HINDI -> "तेलुगु"
+        else -> "Telugu"
+    }
+    "Tamil Nadu" -> when (lang) {
+        AppLanguage.TELUGU -> "తమిళనాడు"
+        AppLanguage.HINDI -> "तमिलनाडु"
+        else -> "Tamil Nadu"
+    }
+    "Maharashtra" -> when (lang) {
+        AppLanguage.TELUGU -> "మహారాష్ట్ర"
+        AppLanguage.HINDI -> "महाराष्ट्र"
+        else -> "Maharashtra"
+    }
+    "North Indian" -> when (lang) {
+        AppLanguage.TELUGU -> "ఉత్తర భారతీయ"
+        AppLanguage.HINDI -> "उत्तर भारतीय"
+        else -> "North Indian"
+    }
+    "Chinese" -> when (lang) {
+        AppLanguage.TELUGU -> "ఇండో-చైనీస్"
+        AppLanguage.HINDI -> "इंडो-चाइनीज"
+        else -> "Chinese"
+    }
+    "Continental" -> when (lang) {
+        AppLanguage.TELUGU -> "కాంటినెంటల్"
+        AppLanguage.HINDI -> "कॉन्टिनेंटल"
+        else -> "Continental"
+    }
+    "International" -> when (lang) {
+        AppLanguage.TELUGU -> "అంతర్జాతీయ"
+        AppLanguage.HINDI -> "अंतरराष्ट्रीय"
+        else -> "International"
+    }
+    "Street Food" -> when (lang) {
+        AppLanguage.TELUGU -> "భారతీయ స్ట్రీట్ ఫుడ్"
+        AppLanguage.HINDI -> "भारतीय स्ट्रीट फूड"
+        else -> "Street Food"
+    }
+    "World Street Food" -> when (lang) {
+        AppLanguage.TELUGU -> "ప్రపంచ స్ట్రీట్ ఫుడ్"
+        AppLanguage.HINDI -> "विश्व स्ट्रीट फूड"
+        else -> "World Street Food"
+    }
+    else -> key
+}
+
+private fun localizedRegionLabel(key: String, lang: AppLanguage): String = when (key) {
+    "All" -> when (lang) {
+        AppLanguage.TELUGU -> "అన్ని తెలుగు ప్రాంతాలు"
+        AppLanguage.HINDI -> "सभी तेलुगु क्षेत्र"
+        else -> "All Telugu Regions"
+    }
+    "Telangana" -> when (lang) {
+        AppLanguage.TELUGU -> "తెలంగాణ"
+        AppLanguage.HINDI -> "तेलंगाना"
+        else -> "Telangana"
+    }
+    "Andhra" -> when (lang) {
+        AppLanguage.TELUGU -> "ఆంధ్ర"
+        AppLanguage.HINDI -> "आंध्र"
+        else -> "Andhra"
+    }
+    "Godavari" -> when (lang) {
+        AppLanguage.TELUGU -> "గోదావరి"
+        AppLanguage.HINDI -> "गोदावरी"
+        else -> "Godavari"
+    }
+    "Rayalaseema" -> when (lang) {
+        AppLanguage.TELUGU -> "రాయలసీమ"
+        AppLanguage.HINDI -> "रायलसीमा"
+        else -> "Rayalaseema"
+    }
+    else -> key
+}
+
+private fun localizedAllergenLabel(key: String, lang: AppLanguage): String = when (key) {
+    "Peanuts" -> when (lang) {
+        AppLanguage.TELUGU -> "పల్లీలు"
+        AppLanguage.HINDI -> "मूंगफली"
+        else -> "Peanuts"
+    }
+    "Milk" -> when (lang) {
+        AppLanguage.TELUGU -> "పాలు"
+        AppLanguage.HINDI -> "दूध"
+        else -> "Milk"
+    }
+    "Egg" -> when (lang) {
+        AppLanguage.TELUGU -> "గుడ్డు"
+        AppLanguage.HINDI -> "अंडा"
+        else -> "Egg"
+    }
+    "Soy" -> when (lang) {
+        AppLanguage.TELUGU -> "సోయా"
+        AppLanguage.HINDI -> "सोया"
+        else -> "Soy"
+    }
+    "Gluten" -> when (lang) {
+        AppLanguage.TELUGU -> "గ్లూటెన్"
+        AppLanguage.HINDI -> "ग्लूटेन"
+        else -> "Gluten"
+    }
+    "Nuts" -> when (lang) {
+        AppLanguage.TELUGU -> "డ్రై ఫ్రూట్స్"
+        AppLanguage.HINDI -> "मेवे"
+        else -> "Nuts"
+    }
+    else -> key
+}
+
+private fun localizedConditionLabel(key: String, lang: AppLanguage): String = when (key) {
+    "None" -> when (lang) {
+        AppLanguage.TELUGU -> "ఏదీ లేదు"
+        AppLanguage.HINDI -> "कोई नहीं"
+        else -> "None"
+    }
+    "Diabetic" -> when (lang) {
+        AppLanguage.TELUGU -> "డయాబెటిక్"
+        AppLanguage.HINDI -> "डायबिटीज"
+        else -> "Diabetic"
+    }
+    "BP High-Low" -> when (lang) {
+        AppLanguage.TELUGU -> "బీపీ నియంత్రణ"
+        AppLanguage.HINDI -> "ब्लड प्रेशर"
+        else -> "BP High-Low"
+    }
+    "Heart" -> when (lang) {
+        AppLanguage.TELUGU -> "గుండె ఆరోగ్యం"
+        AppLanguage.HINDI -> "हृदय स्वास्थ्य"
+        else -> "Heart"
+    }
+    "Cholesterol" -> when (lang) {
+        AppLanguage.TELUGU -> "కొలెస్ట్రాల్"
+        AppLanguage.HINDI -> "कोलेस्ट्रॉल"
+        else -> "Cholesterol"
+    }
+    else -> key
+}
+
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun RecipeExploreScreen(
@@ -53,11 +242,9 @@ fun RecipeExploreScreen(
         }
     }
 
-    // Favorites state
     var favoriteIds by remember { mutableStateOf<Set<String>>(FavoritesStorage.getFavoriteIds(context)) }
     var showSavedOnly by remember { mutableStateOf(false) }
 
-    // Refresh favorites whenever returning to this screen
     LifecycleResumeEffect(Unit) {
         favoriteIds = FavoritesStorage.getFavoriteIds(context)
         onPauseOrDispose { }
@@ -113,7 +300,13 @@ fun RecipeExploreScreen(
                 containerColor = RoboBlue,
                 contentColor = Color.White
             ) {
-                Text("🤖 Ask CookMate AI")
+                Text(
+                    when (lang) {
+                        AppLanguage.TELUGU -> "🤖 AI చెఫ్‌ను అడగండి"
+                        AppLanguage.HINDI -> "🤖 AI शेफ से पूछें"
+                        else -> "🤖 Ask CookMate AI"
+                    }
+                )
             }
         }
     ) { padding ->
@@ -128,7 +321,6 @@ fun RecipeExploreScreen(
                 shadowElevation = 4.dp
             ) {
                 Column(modifier = Modifier.padding(top = 12.dp, bottom = 10.dp)) {
-                    // Search Bar
                     OutlinedTextField(
                         value = searchQuery,
                         onValueChange = { searchQuery = it },
@@ -184,9 +376,14 @@ fun RecipeExploreScreen(
                                 selected = activeFilterCount > 0,
                                 onClick = { showFilterSheet = true },
                                 label = {
+                                    val filterWord = when (lang) {
+                                        AppLanguage.TELUGU -> "ఫిల్టర్లు"
+                                        AppLanguage.HINDI -> "फ़िल्टर"
+                                        else -> "Filters"
+                                    }
                                     Text(
-                                        if (activeFilterCount > 0) "🎛️ Filters ($activeFilterCount)"
-                                        else "🎛️ Filters"
+                                        if (activeFilterCount > 0) "🎛️ $filterWord ($activeFilterCount)"
+                                        else "🎛️ $filterWord"
                                     )
                                 },
                                 colors = FilterChipDefaults.filterChipColors(
@@ -203,7 +400,15 @@ fun RecipeExploreScreen(
                                 onClick = {
                                     onUpdateSession(session.copy(dietFilter = if (isVeg) "All" else "Veg"))
                                 },
-                                label = { Text("🟢 Veg") },
+                                label = {
+                                    Text(
+                                        when (lang) {
+                                            AppLanguage.TELUGU -> "🟢 వెజ్"
+                                            AppLanguage.HINDI -> "🟢 शाकाहारी (वेज)"
+                                            else -> "🟢 Veg"
+                                        }
+                                    )
+                                },
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = Color(0xFF2E7D32),
                                     selectedLabelColor = Color.White
@@ -218,7 +423,15 @@ fun RecipeExploreScreen(
                                 onClick = {
                                     onUpdateSession(session.copy(dietFilter = if (isNonVeg) "All" else "Non-Veg"))
                                 },
-                                label = { Text("🔴 Non-Veg") },
+                                label = {
+                                    Text(
+                                        when (lang) {
+                                            AppLanguage.TELUGU -> "🔴 నాన్-వెజ్"
+                                            AppLanguage.HINDI -> "🔴 मांसाहारी (नॉन-वेज)"
+                                            else -> "🔴 Non-Veg"
+                                        }
+                                    )
+                                },
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = Color(0xFFC62828),
                                     selectedLabelColor = Color.White
@@ -234,7 +447,7 @@ fun RecipeExploreScreen(
                                 onClick = {
                                     onUpdateSession(session.copy(mealType = if (selected) "All" else meal))
                                 },
-                                label = { Text(meal) },
+                                label = { Text(localizedMealLabel(meal, lang)) },
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = PrimaryOrange,
                                     selectedLabelColor = Color.White
@@ -250,7 +463,7 @@ fun RecipeExploreScreen(
                                 onClick = {
                                     onUpdateSession(session.copy(spiceLevel = if (selected) "All" else spice))
                                 },
-                                label = { Text(if (spice == "Spicy") "🌶️ Spicy" else "🌿 Less Spicy") },
+                                label = { Text(localizedSpiceLabel(spice, lang)) },
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = PrimaryOrange,
                                     selectedLabelColor = Color.White
@@ -264,27 +477,50 @@ fun RecipeExploreScreen(
                                 onClick = { showFilterSheet = true },
                                 label = {
                                     Text(
-                                        if (session.allergies.isEmpty()) "⚠️ Allergy"
-                                        else "⚠️ No ${session.allergies.joinToString()}"
+                                        if (session.allergies.isEmpty()) {
+                                            when (lang) {
+                                                AppLanguage.TELUGU -> "⚠️ అలర్జీ"
+                                                AppLanguage.HINDI -> "⚠️ एलर्जी"
+                                                else -> "⚠️ Allergy"
+                                            }
+                                        } else {
+                                            val joined = session.allergies.joinToString { localizedAllergenLabel(it, lang) }
+                                            when (lang) {
+                                                AppLanguage.TELUGU -> "⚠️ $joined వద్దు"
+                                                AppLanguage.HINDI -> "⚠️ बिना $joined"
+                                                else -> "⚠️ No $joined"
+                                            }
+                                        }
                                     )
                                 }
                             )
                         }
+
                         item {
                             FilterChip(
                                 selected = activeHealthGoal != null,
                                 onClick = { showFilterSheet = true },
                                 label = {
                                     Text(
-                                        if (activeHealthGoal == null) "❤️ Health"
-                                        else "❤️ $activeHealthGoal"
+                                        if (activeHealthGoal == null) {
+                                            when (lang) {
+                                                AppLanguage.TELUGU -> "❤️ ఆరోగ్యం"
+                                                AppLanguage.HINDI -> "❤️ स्वास्थ्य"
+                                                else -> "❤️ Health"
+                                            }
+                                        } else {
+                                            val localizedGoal = activeHealthGoal
+                                                .split(",")
+                                                .joinToString(", ") { localizedConditionLabel(it.trim(), lang) }
+                                            "❤️ $localizedGoal"
+                                        }
                                     )
                                 }
                             )
                         }
                     }
 
-                    // Row 2: Cuisine Chips (Including SampleRecipes Cuisines)
+                    // Row 2: Cuisine Chips
                     val cuisines = listOf(
                         "All",
                         "Telugu",
@@ -314,7 +550,7 @@ fun RecipeExploreScreen(
                                 },
                                 label = {
                                     Text(
-                                        text = if (cuisine == "All") "All Cuisines" else cuisine,
+                                        text = localizedCuisineLabel(cuisine, lang),
                                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
                                         color = if (selected) PrimaryOrange else DarkText
                                     )
@@ -339,7 +575,7 @@ fun RecipeExploreScreen(
                                 FilterChip(
                                     selected = selected,
                                     onClick = { onUpdateSession(session.copy(selectedRegion = region)) },
-                                    label = { Text(if (region == "All") "All Telugu Regions" else region) },
+                                    label = { Text(localizedRegionLabel(region, lang)) },
                                     colors = FilterChipDefaults.filterChipColors(
                                         selectedContainerColor = RoboBlue,
                                         selectedLabelColor = Color.White
@@ -367,14 +603,22 @@ fun RecipeExploreScreen(
                             else -> "❤️ Saved Recipes (${filteredRecipes.size})"
                         }
                     } else {
-                        "${filteredRecipes.size} Recipes Found"
+                        when (lang) {
+                            AppLanguage.TELUGU -> "${filteredRecipes.size} వంటకాలు దొరికాయి"
+                            AppLanguage.HINDI -> "${filteredRecipes.size} रेसिपी मिलीं"
+                            else -> "${filteredRecipes.size} Recipes Found"
+                        }
                     },
                     fontWeight = FontWeight.Bold,
                     color = DarkText
                 )
                 if (activeFilterCount > 0) {
                     Text(
-                        text = "Clear All",
+                        text = when (lang) {
+                            AppLanguage.TELUGU -> "అన్నీ క్లియర్"
+                            AppLanguage.HINDI -> "सभी हटाएं"
+                            else -> "Clear All"
+                        },
                         color = PrimaryOrange,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.clickable {
@@ -385,6 +629,8 @@ fun RecipeExploreScreen(
                                     selectedRegion = "All",
                                     dietFilter = "All",
                                     mealType = "All",
+                                    foodType = "All",
+                                    category = "All",
                                     spiceLevel = "All",
                                     healthCondition = "None",
                                     longTermHealthGoal = "No Preference",
@@ -416,7 +662,11 @@ fun RecipeExploreScreen(
                                     else -> "No saved recipes yet."
                                 }
                             } else {
-                                "No recipes match your exact filters."
+                                when (lang) {
+                                    AppLanguage.TELUGU -> "మీ ఫిల్టర్లకు సరిపోలే వంటకాలు లేవు."
+                                    AppLanguage.HINDI -> "आपके फ़िल्टर से मेल खाने वाली कोई रेसिपी नहीं मिली।"
+                                    else -> "No recipes match your exact filters."
+                                }
                             },
                             fontWeight = FontWeight.Bold,
                             fontSize = 18.sp
@@ -429,7 +679,11 @@ fun RecipeExploreScreen(
                                     else -> "Tap 🤍 on any recipe card or complete a recipe to save it!"
                                 }
                             } else {
-                                "Try clearing some filters or ask CookMate AI!"
+                                when (lang) {
+                                    AppLanguage.TELUGU -> "కొన్ని ఫిల్టర్లను క్లియర్ చేసి ప్రయత్నించండి!"
+                                    AppLanguage.HINDI -> "कुछ फ़िल्टर हटाकर देखें या AI शेफ से पूछें!"
+                                    else -> "Try clearing some filters or ask CookMate AI!"
+                                }
                             },
                             color = DarkText.copy(alpha = 0.7f)
                         )
@@ -470,10 +724,26 @@ fun RecipeExploreScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 20.dp, vertical = 10.dp)
             ) {
-                Text("Customize Safety & Health Filters", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                Text(
+                    text = when (lang) {
+                        AppLanguage.TELUGU -> "భద్రత & ఆరోగ్య ఫిల్టర్లు"
+                        AppLanguage.HINDI -> "सुरक्षा और स्वास्थ्य फ़िल्टर"
+                        else -> "Customize Safety & Health Filters"
+                    },
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold
+                )
                 Spacer(Modifier.height(14.dp))
 
-                Text("⚠️ Exclude Allergies", fontWeight = FontWeight.Bold, color = PrimaryOrange)
+                Text(
+                    text = when (lang) {
+                        AppLanguage.TELUGU -> "⚠️ అలర్జీలను మినహాయించండి"
+                        AppLanguage.HINDI -> "⚠️ एलर्जी हटाएं"
+                        else -> "⚠️ Exclude Allergies"
+                    },
+                    fontWeight = FontWeight.Bold,
+                    color = PrimaryOrange
+                )
                 val allergens = listOf("Peanuts", "Milk", "Egg", "Soy", "Gluten", "Nuts")
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     allergens.forEach { item ->
@@ -484,14 +754,22 @@ fun RecipeExploreScreen(
                                 val updated = if (selected) session.allergies - item else session.allergies + item
                                 onUpdateSession(session.copy(allergies = updated))
                             },
-                            label = { Text(item) }
+                            label = { Text(localizedAllergenLabel(item, lang)) }
                         )
                     }
                 }
 
                 Spacer(Modifier.height(14.dp))
 
-                Text("❤️ Health Condition (Auto-adjusts steps)", fontWeight = FontWeight.Bold, color = PrimaryOrange)
+                Text(
+                    text = when (lang) {
+                        AppLanguage.TELUGU -> "❤️ ఆరోగ్య పరిస్థితి"
+                        AppLanguage.HINDI -> "❤️ स्वास्थ्य स्थिति"
+                        else -> "❤️ Health Condition (Auto-adjusts steps)"
+                    },
+                    fontWeight = FontWeight.Bold,
+                    color = PrimaryOrange
+                )
                 val conditions = listOf("None", "Diabetic", "BP High-Low", "Heart", "Cholesterol")
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     conditions.forEach { cond ->
@@ -505,14 +783,22 @@ fun RecipeExploreScreen(
                                     )
                                 )
                             },
-                            label = { Text(cond) }
+                            label = { Text(localizedConditionLabel(cond, lang)) }
                         )
                     }
                 }
 
                 Spacer(Modifier.height(14.dp))
 
-                Text("🧺 Ingredients You Have", fontWeight = FontWeight.Bold, color = PrimaryOrange)
+                Text(
+                    text = when (lang) {
+                        AppLanguage.TELUGU -> "🧺 మీ దగ్గర ఉన్న పదార్థాలు"
+                        AppLanguage.HINDI -> "🧺 उपलब्ध सामग्री"
+                        else -> "🧺 Ingredients You Have"
+                    },
+                    fontWeight = FontWeight.Bold,
+                    color = PrimaryOrange
+                )
                 val ingredients = listOf("Chicken", "Egg", "Rice", "Onion", "Tomato", "Gongura", "Peanuts", "Garlic")
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     ingredients.forEach { ing ->
@@ -523,7 +809,7 @@ fun RecipeExploreScreen(
                                 val updated = if (selected) session.availableIngredients - ing else session.availableIngredients + ing
                                 onUpdateSession(session.copy(availableIngredients = updated))
                             },
-                            label = { Text(ing) }
+                            label = { Text(AssetRecipeLoader.localizeSingleIngredient(ing, lang)) }
                         )
                     }
                 }
@@ -537,7 +823,13 @@ fun RecipeExploreScreen(
                     colors = ButtonDefaults.buttonColors(containerColor = PrimaryOrange),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text("Apply Filters (${filteredRecipes.size} Recipes)")
+                    Text(
+                        when (lang) {
+                            AppLanguage.TELUGU -> "ఫిల్టర్లు వర్తింపజేయి (${filteredRecipes.size} వంటకాలు)"
+                            AppLanguage.HINDI -> "फ़िल्टर लागू करें (${filteredRecipes.size} रेसिपी)"
+                            else -> "Apply Filters (${filteredRecipes.size} Recipes)"
+                        }
+                    )
                 }
                 Spacer(Modifier.height(20.dp))
             }
@@ -622,8 +914,17 @@ private fun RecipeFeedCard(
             }
 
             Spacer(Modifier.height(6.dp))
+            val localizedCuisine = localizedCuisineLabel(recipe.cuisine, lang)
+            val localizedRegion = recipe.region?.takeIf { it.isNotBlank() }?.let { " • ${localizedRegionLabel(it, lang)}" }.orEmpty()
+            val localizedMeal = localizedMealLabel(recipe.mealType, lang)
+            val localizedSpice = localizedSpiceLabel(recipe.baseSpice, lang)
+            val minsLabel = when (lang) {
+                AppLanguage.TELUGU -> "${recipe.prepTimeMins} నిమి"
+                AppLanguage.HINDI -> "${recipe.prepTimeMins} मि"
+                else -> "${recipe.prepTimeMins} mins"
+            }
             Text(
-                text = "${recipe.cuisine}${recipe.region?.let { " • $it" } ?: ""} • ${recipe.mealType} • ${recipe.prepTimeMins} mins • ${recipe.baseSpice}",
+                text = "$localizedCuisine$localizedRegion • $localizedMeal • $minsLabel • $localizedSpice",
                 fontSize = 13.sp,
                 color = DarkText.copy(alpha = 0.7f)
             )
@@ -645,8 +946,15 @@ private fun RecipeFeedCard(
                     fontSize = 13.sp
                 )
                 if (activeHealthGoal != null) {
+                    val localizedGoal = activeHealthGoal
+                        .split(",")
+                        .joinToString(", ") { localizedConditionLabel(it.trim(), lang) }
                     Text(
-                        text = "✓ $activeHealthGoal Adjusted",
+                        text = when (lang) {
+                            AppLanguage.TELUGU -> "✓ $localizedGoal అనుకూలం"
+                            AppLanguage.HINDI -> "✓ $localizedGoal अनुकूल"
+                            else -> "✓ $localizedGoal Adjusted"
+                        },
                         color = PrimaryOrange,
                         fontWeight = FontWeight.Bold,
                         fontSize = 12.sp
